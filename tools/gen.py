@@ -1,10 +1,11 @@
 import json,re,html,sys,pathlib,glob,datetime
 SRC='/mnt/project-files/knowledge/claude'
 OUT=pathlib.Path(sys.argv[1]);BASE=sys.argv[2]
-COURSE='https://ai-impact-course.jervie.chatgpt.site/'
+CHAT='https://www.flowchaintech.com/chat'
+LINE=''  # 官方 LINE 網址待 Joan 提供
 YT_A='https://www.youtube.com/channel/UCFP__KET4OKoScoBpWenbmA'
 YT_B='https://www.youtube.com/channel/UCEfWmoYkVfppsdqfncprA7w'
-CO='https://flowchaintech.com/'
+CO='https://www.flowchaintech.com/'
 P=json.load(open('/home/user/work/site/pages.json',encoding='utf-8'))
 e=html.escape
 def sec(t,name):
@@ -13,7 +14,7 @@ def clean(s,keepdot=False):
     out=[]
     for l in s.splitlines():
         l=l.strip()
-        if not l or l.startswith('#') or '課程連結' in l or '換成你的版本' in l or l.startswith('小編先') or l.startswith('來源') or (l.startswith('‧') and not keepdot) or l.startswith('（備選'): continue
+        if not l or l.startswith('#') or '課程' in l or '換成你的版本' in l or l.startswith('小編先') or l.startswith('來源') or (l.startswith('‧') and not keepdot) or l.startswith('（備選'): continue
         out.append(l)
     return out
 def sources(desc,lim):
@@ -33,11 +34,11 @@ HEAD='''<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="{ogt}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:locale" content="zh_TW">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}site.css">{extra}<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","G-JEP4HXQTTE");document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a");if(a&&/ai-impact-course|flowchaintech|youtube[.]com/.test(a.href))gtag("event","outbound_click",{{link_url:a.href,page:location.pathname}})}});</script>
+<link rel="stylesheet" href="{root}site.css">{extra}<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","G-JEP4HXQTTE");document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a");if(a&&/flowchaintech|line[.]me|lin[.]ee|youtube[.]com/.test(a.href))gtag("event","outbound_click",{{link_url:a.href,page:location.pathname}})}});</script>
 <script type="application/ld+json">{ld}</script></head><body>
 <header class="top"><div class="w"><a class="brand" href="{root}">有點說中我</a><nav><a href="{root}#series">三個系列</a><a href="{root}games/breakfast.html">小遊戲</a><a href="{root}about.html">關於我們</a></nav></div></header>'''
 FOOT='''<footer><div class="w"><p><b>有點說中我</b>：日常小事裡，藏著工作卡住的原因。<br><b>我也不知道</b>：小賦講工廠現場的真話。</p>
-<p><a href="{yt}">YouTube：有點說中我</a><a href="{root}about.html">關於我們、想詢問</a><a href="{root}privacy.html">隱私說明</a></p><p class="sm">製作：賦產科技 Flow Chain Tech。研究和數字都附來源，查不到的不寫。</p></div></footer></body></html>'''
+<p><a href="{yt}">YouTube：有點說中我</a><a href="{root}about.html">關於我們</a><a href="https://www.flowchaintech.com/chat">想詢問</a><a href="{root}privacy.html">隱私說明</a></p><p class="sm">製作：賦產科技 Flow Chain Tech。研究和數字都附來源，查不到的不寫。</p></div></footer></body></html>'''
 def head(**k):
     k.setdefault('extra','');k.setdefault('ogt','article');return HEAD.format(**k)
 SER={'腦袋小劇場':'害怕、衝動、好奇，腦袋怎麼偷偷替我們做決定','卡住的地方':'流程、排程、改善，事情到底卡在哪一步','AI 跟我一起':'AI、紀錄、資料，怎麼讓它真的幫上忙'}
@@ -60,7 +61,7 @@ for p in P:
 <h2>放到工作上</h2><p>{e(p['work'])}</p>
 {f'<a class="game" href="../{p["game"]}"><b>玩玩看：早餐店插單</b><span>1 分鐘小遊戲，插單、排最後、先問一句，哪個最好？</span></a>' if p.get('game') else ''}
 <h2>常見問題</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in p['faq'])}
-<div class="cta"><p>想把這個觀念用到自己的團隊或工廠？</p><a class="btn" href="{COURSE}">看看我們的課程</a><a class="btn ghost" href="../about.html">直接問我們</a></div>
+<div class="cta"><p>想把這個觀念用到自己的團隊或工廠？</p><a class="btn" href="{CHAT}">跟顧問聊一聊</a>{f'<a class="btn ghost" href="{LINE}">加官方 LINE</a>' if LINE else ''}<a class="btn ghost" href="{CO}">認識賦產科技</a></div>
 <h2>來源與限制</h2><ul class="src">{''.join(f'<li>{link(s)}</li>' for s in S)}<li>{link(lim_txt)}</li></ul>
 </main>'''
     (OUT/'k'/(p['slug']+'.html')).write_text(head(title=e(p['q'])+'｜有點說中我',desc=e(p['a'][:150]),url=url,root='../',ld=ld)+body+FOOT.format(yt=YT_A,root='../'),encoding='utf-8')
@@ -77,7 +78,7 @@ idx=head(title='有點說中我｜日常小事裡，藏著工作卡住的原因'
 about=head(title='關於我們｜有點說中我',desc='有點說中我和我也不知道由賦產科技製作，專長精實生產、豐田生產方式與生管系統，協助中小製造業改善流程。',url=BASE+'about.html',root='',ld=json.dumps({"@context":"https://schema.org","@type":"Organization","name":"賦產科技 Flow Chain Tech","url":CO},ensure_ascii=False),ogt='website')+f'''
 <main class="w art"><h1>關於我們</h1><p>有點說中我、我也不知道（小賦）兩個頻道，由賦產科技製作。我們平常陪中小型工廠做流程改善：精實生產、豐田生產方式，以及讓排程、進度、庫存看得見的生管系統。</p>
 <p>頻道裡的觀念，都是我們在現場常遇到的卡關。如果你的團隊或工廠也卡在類似的地方，歡迎來問。</p>
-<div class="cta"><a class="btn" href="{COURSE}">看課程</a><a class="btn ghost" href="{CO}">到賦產科技官網詢問</a></div></main>'''+FOOT.format(yt=YT_A,root='')
+<div class="cta"><a class="btn" href="{CHAT}">跟顧問聊一聊</a>{f'<a class="btn ghost" href="{LINE}">加官方 LINE</a>' if LINE else ''}<a class="btn ghost" href="{CO}">賦產科技官網</a></div></main>'''+FOOT.format(yt=YT_A,root='')
 (OUT/'about.html').write_text(about,encoding='utf-8')
 (OUT/'privacy.html').write_text(head(title='隱私說明｜有點說中我',desc='本站隱私說明',url=BASE+'privacy.html',root='',ld='{}',ogt='website')+'<main class="w art"><h1>隱私說明</h1><p>本站不收姓名、Email 等個人資料。我們使用 Google Analytics 統計瀏覽人數與來源，只看整體數字。小遊戲的結果只存在你自己的瀏覽器。</p></main>'+FOOT.format(yt=YT_A,root=''),encoding='utf-8')
 today=datetime.date.today().isoformat()
