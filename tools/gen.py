@@ -33,7 +33,7 @@ HEAD='''<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="{ogt}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:locale" content="zh_TW">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}site.css">{extra}
+<link rel="stylesheet" href="{root}site.css">{extra}<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","G-JEP4HXQTTE");document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a");if(a&&/ai-impact-course|flowchaintech|youtube[.]com/.test(a.href))gtag("event","outbound_click",{{link_url:a.href,page:location.pathname}})}});</script>
 <script type="application/ld+json">{ld}</script></head><body>
 <header class="top"><div class="w"><a class="brand" href="{root}">有點說中我</a><nav><a href="{root}#series">三個系列</a><a href="{root}games/breakfast.html">小遊戲</a><a href="{root}about.html">關於我們</a></nav></div></header>'''
 FOOT='''<footer><div class="w"><p><b>有點說中我</b>：日常小事裡，藏著工作卡住的原因。<br><b>我也不知道</b>：小賦講工廠現場的真話。</p>

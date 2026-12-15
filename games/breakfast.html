@@ -56,7 +56,8 @@ p{margin:0}
 .note{font-size:12px;color:var(--mut)}
 .intro{display:flex;flex-direction:column;gap:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main>
+</style><script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JEP4HXQTTE");</script>
+</head><body><main>
 <div class="bar"><a href="../" style="color:inherit">← 有點說中我</a><span class="clock" id="clk">7:40</span></div>
 
 <section class="intro" id="intro"><h1>早上 7 點 40，<br>你的早餐店開門了。</h1>
@@ -136,7 +137,7 @@ function play(frames,done){clearInterval(timer);let k=0;timer=setInterval(()=>{i
 function start(){mode=null;$('#intro').hidden=true;['#shop','#queue','#stats'].forEach(s=>$(s).hidden=false);$('#res').classList.remove('on');$('#call').classList.remove('on');$('#ans').style.display='none';$('#mode').textContent='';
  $('#call').querySelectorAll('[data-m]').forEach(b=>b.disabled=false);
  play(pre,()=>{$('#call').classList.add('on');$('#call').scrollIntoView({behavior:'smooth',block:'center'})})}
-function choose(m){mode=m;$('#call').querySelectorAll('[data-m]').forEach(b=>b.disabled=true);$('#mode').textContent=NAME[m];
+function choose(m){mode=m;try{gtag('event','game_choice',{choice:m})}catch(e){};$('#call').querySelectorAll('[data-m]').forEach(b=>b.disabled=true);$('#mode').textContent=NAME[m];
  const go=()=>{$('#call').classList.remove('on');scrollTo({top:0,behavior:'smooth'});play(RES[m].fr.filter(f=>f.t>=10),result)};
  if(m==='C'){$('#ans').textContent='大哥：「喔，8 點 35 前好就可以，我先去買飲料。」';$('#ans').style.display='block';setTimeout(go,1600)}else go()}
 function result(){const r=RES[mode];
@@ -149,6 +150,6 @@ function result(){const r=RES[mode];
  $('#res').classList.add('on');$('#shMsg').textContent='';setTimeout(()=>$('#res').scrollIntoView({behavior:'smooth'}),100)}
 $('#start').onclick=start;$('#again').onclick=()=>{scrollTo(0,0);start()};
 $('#call').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!mode)choose(b.dataset.m)};
-$('#share').onclick=async()=>{const r=RES[mode];const t=`我玩「早餐店插單」選了「${NAME[mode]}」：${r.gone} 位客人走掉、換鍋 ${r.sets} 次、20 份 ${hm(r.big)} 才好。你會怎麼做？`;try{await navigator.clipboard.writeText(t);$('#shMsg').textContent='已複製，可以貼到 LINE 群組。'}catch(e){$('#shMsg').textContent=t}};
+$('#share').onclick=async()=>{try{gtag('event','game_share',{choice:mode})}catch(e){};const r=RES[mode];const t=`我玩「早餐店插單」選了「${NAME[mode]}」：${r.gone} 位客人走掉、換鍋 ${r.sets} 次、20 份 ${hm(r.big)} 才好。你會怎麼做？`;try{await navigator.clipboard.writeText(t);$('#shMsg').textContent='已複製，可以貼到 LINE 群組。'}catch(e){$('#shMsg').textContent=t}};
 }
 </script></body></html>
