@@ -6,7 +6,7 @@ LINE=''  # 官方 LINE 網址待 Joan 提供
 YT_A='https://www.youtube.com/channel/UCFP__KET4OKoScoBpWenbmA'
 YT_B='https://www.youtube.com/channel/UCEfWmoYkVfppsdqfncprA7w'
 CO='https://www.flowchaintech.com/'
-P=json.load(open('/home/user/work/site/pages.json',encoding='utf-8'))
+P=json.load(open(pathlib.Path(__file__).with_name('pages.json'),encoding='utf-8'))
 e=html.escape
 def sec(t,name):
     m=re.search(r'^## '+re.escape(name)+r'[^\n]*\n([\s\S]*?)(?=^## |\Z)',t,re.M);return m.group(1).strip() if m else ''
@@ -51,11 +51,12 @@ for p in P:
     story=clean(desc_raw);know=clean(post,True);S=sources(desc_raw,lim)
     lim_txt=' '.join(l.strip() for l in lim.splitlines() if l.strip())
     url=BASE+'k/'+p['slug']+'.html'
+    va=f"https://youtu.be/{p['vid']}" if p.get('vid') and p.get('vdate','9')<=datetime.date.today().isoformat() else YT_A
     ld=json.dumps({"@context":"https://schema.org","@graph":[{"@type":"Article","headline":p['q'],"description":p['a'],"inLanguage":"zh-TW","url":url,"author":{"@type":"Organization","name":"賦產科技 Flow Chain Tech"},"isPartOf":{"@type":"WebSite","name":"有點說中我","url":BASE}},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in [(p['q'].split('？')[0]+'？',p['a'])]+p['faq']]}]},ensure_ascii=False)
     body=f'''<main class="w art"><p class="eyebrow">{e(p['series'])}</p><h1>{e(p['q'])}</h1>
 <div class="answer"><b>簡單說：</b>{e(p['a'])}</div>
-<div class="vid"><a href="{YT_A}"><span class="pl">▶</span><span><small>有點說中我・1 分鐘影片</small>{e(title)}</span></a>{f'<a href="{YT_B or "#"}" class="fx"><span class="pl">▶</span><span><small>我也不知道・工廠版</small>{e(p["fac"])}</span></a>' if p.get('fac') else ''}</div>
+<div class="vid"><a href="{va}"><span class="pl">▶</span><span><small>有點說中我・1 分鐘影片</small>{e(title)}</span></a>{f'<a href="{YT_B or "#"}" class="fx"><span class="pl">▶</span><span><small>我也不知道・工廠版</small>{e(p["fac"])}</span></a>' if p.get('fac') else ''}</div>
 <h2>從一件小事開始</h2>{''.join(f'<p>{e(l)}</p>' for l in story)}
 {('<h2>多知道一點</h2>'+''.join(f'<p>{e(l)}</p>' for l in know)) if know else ''}
 <h2>放到工作上</h2><p>{e(p['work'])}</p>
