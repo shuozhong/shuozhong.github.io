@@ -45,25 +45,28 @@ SER={'腦袋小劇場':'害怕、衝動、好奇，腦袋怎麼偷偷替我們�
 (OUT/'k').mkdir(parents=True,exist_ok=True);(OUT/'games').mkdir(exist_ok=True)
 cards=[];urls=[BASE,BASE+'about.html',BASE+'games/breakfast.html']
 for p in P:
-    f=glob.glob(f"{SRC}/{p['ep']}_*_文案.md")[0];t=open(f,encoding='utf-8').read()
-    title=[l for l in sec(t,'YouTube 標題').splitlines() if l.strip()][0].strip()
-    desc_raw=sec(t,'說明欄');post=sec(t,'YouTube 社群貼文');lim=sec(t,'來源與限制')
-    story=clean(desc_raw);know=clean(post,True);S=sources(desc_raw,lim)
-    lim_txt=' '.join(l.strip() for l in lim.splitlines() if l.strip())
+    if p.get('ep'):
+        f=glob.glob(f"{SRC}/{p['ep']}_*_文案.md")[0];t=open(f,encoding='utf-8').read()
+        title=[l for l in sec(t,'YouTube 標題').splitlines() if l.strip()][0].strip()
+        desc_raw=sec(t,'說明欄');post=sec(t,'YouTube 社群貼文');lim=sec(t,'來源與限制')
+        story=clean(desc_raw);know=clean(post,True);S=sources(desc_raw,lim)
+        lim_txt=' '.join(l.strip() for l in lim.splitlines() if l.strip())
+    else:
+        title=p['vtitle'];story=p['story'];know=p.get('know',[]);S=p.get('sources',[]);lim_txt=p.get('limit','')
     url=BASE+'k/'+p['slug']+'.html'
-    va=f"https://youtu.be/{p['vid']}" if p.get('vid') and p.get('vdate','9')<=datetime.date.today().isoformat() else YT_A
+    va=f"https://youtu.be/{p['vid']}" if p.get('vid') and p.get('vdate','9')<=datetime.date.today().isoformat() else (YT_B if p.get('ch')=='b' else YT_A)
     ld=json.dumps({"@context":"https://schema.org","@graph":[{"@type":"Article","headline":p['q'],"description":p['a'],"inLanguage":"zh-TW","url":url,"author":{"@type":"Organization","name":"賦產科技 Flow Chain Tech"},"isPartOf":{"@type":"WebSite","name":"有點說中我","url":BASE}},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in [(p['q'].split('？')[0]+'？',p['a'])]+p['faq']]}]},ensure_ascii=False)
     body=f'''<main class="w art"><p class="eyebrow">{e(p['series'])}</p><h1>{e(p['q'])}</h1>
 <div class="answer"><b>簡單說：</b>{e(p['a'])}</div>
-<div class="vid"><a href="{va}"><span class="pl">▶</span><span><small>有點說中我・1 分鐘影片</small>{e(title)}</span></a>{f'<a href="{YT_B or "#"}" class="fx"><span class="pl">▶</span><span><small>我也不知道・工廠版</small>{e(p["fac"])}</span></a>' if p.get('fac') else ''}</div>
+<div class="vid"><a href="{va}"{' class="fx"' if p.get('ch')=='b' else ''}><span class="pl">▶</span><span><small>{'我也不知道・小賦' if p.get('ch')=='b' else '有點說中我・1 分鐘影片'}</small>{e(title)}</span></a>{f'<a href="{YT_B or "#"}" class="fx"><span class="pl">▶</span><span><small>我也不知道・工廠版</small>{e(p["fac"])}</span></a>' if p.get('fac') else ''}</div>
 <h2>從一件小事開始</h2>{''.join(f'<p>{e(l)}</p>' for l in story)}
 {('<h2>多知道一點</h2>'+''.join(f'<p>{e(l)}</p>' for l in know)) if know else ''}
 <h2>放到工作上</h2><p>{e(p['work'])}</p>
 {f'<a class="game" href="../{p["game"]}"><b>玩玩看：早餐店插單</b><span>1 分鐘小遊戲，插單、排最後、先問一句，哪個最好？</span></a>' if p.get('game') else ''}
 <h2>常見問題</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in p['faq'])}
 <div class="cta"><p>想把這個觀念用到自己的團隊或工廠？</p><a class="btn" href="{CHAT}">跟顧問聊一聊</a>{f'<a class="btn ghost" href="{LINE}">加官方 LINE</a>' if LINE else ''}<a class="btn ghost" href="{CO}">認識賦產科技</a></div>
-<h2>來源與限制</h2><ul class="src">{''.join(f'<li>{link(s)}</li>' for s in S)}<li>{link(lim_txt)}</li></ul>
+<h2>來源與限制</h2><ul class="src">{''.join(f'<li>{link(s)}</li>' for s in S)}{f'<li>{link(lim_txt)}</li>' if lim_txt else ''}</ul>
 </main>'''
     (OUT/'k'/(p['slug']+'.html')).write_text(head(title=e(p['q'])+'｜有點說中我',desc=e(p['a'][:150]),url=url,root='../',ld=ld)+body+FOOT.format(yt=YT_A,root='../'),encoding='utf-8')
     cards.append((p,title));urls.append(url)

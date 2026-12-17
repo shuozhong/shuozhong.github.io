@@ -11,5 +11,6 @@
 - [運動三天就放棄？漏一天不會前功盡棄](https://shuozhong.github.io/k/habit-skip.html): 有研究請 96 個人連續 84 天做同一件小事。研究者發現，偶爾漏掉一次對養成習慣影響不大，但很不固定地做就很難變成習慣。所以漏一天沒關係，常常漏才會斷。
 - [話講到一半被打斷？先把話聽完，才問得出好問題](https://shuozhong.github.io/k/listen-first.html): 美國一個研究錄下 112 場門診：只有約三分之一的醫生會先問病人今天想處理什麼；問了之後，三個裡有兩個講到一半被打斷。沒聽完，就不知道對方最在意什麼。
 - [有沒有一個人無條件挺你？韌性從哪裡來](https://shuozhong.github.io/k/someone-backs-you.html): 夏威夷考艾島一個長期研究，追蹤 698 個孩子到 32 歲。高風險家庭的孩子裡，約三分之一仍長成有自信的大人，他們的共通點是身邊至少有一個人無條件接納他們。
+- [客戶問訂單做到哪，要問一個下午？訂單進度追不到的原因](https://shuozhong.github.io/k/order-tracking.html): 找不到單、問不到進度，通常不是人不努力，是流程看不見：訂單的狀態只存在某個人的腦袋、某本筆記或某張紙上。先把「每張單現在在哪一站」放到大家都看得到的地方，問進度就不用一站一站跑。
 - [早餐店插單小遊戲](https://shuozhong.github.io/games/breakfast.html): 1 分鐘體驗插單的代價
 - [關於我們](https://shuozhong.github.io/about.html)
