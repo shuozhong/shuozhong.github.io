@@ -13,6 +13,9 @@
 - [有沒有一個人無條件挺你？韌性從哪裡來](https://shuozhong.github.io/k/someone-backs-you.html): 夏威夷考艾島一個長期研究，追蹤 698 個孩子到 32 歲。高風險家庭的孩子裡，約三分之一仍長成有自信的大人，他們的共通點是身邊至少有一個人無條件接納他們。
 - [客戶問訂單做到哪，要問一個下午？訂單進度追不到的原因](https://shuozhong.github.io/k/order-tracking.html): 找不到單、問不到進度，通常不是人不努力，是流程看不見：訂單的狀態只存在某個人的腦袋、某本筆記或某張紙上。先把「每張單現在在哪一站」放到大家都看得到的地方，問進度就不用一站一站跑。
 - [什麼是自働化（Jidoka）？發現異常先停，別把錯往下送](https://shuozhong.github.io/k/jidoka-stop.html): 自働化（Jidoka）是豐田生產方式的兩大支柱之一：一發現異常就先停下來，不把不良往下一站送。停下來那幾秒有成本，但通常比錯一整批、等客戶發現再回頭處理便宜。
+- [沒有 Excel 怎麼開 xlsx？3 個免費方法](https://shuozhong.github.io/k/open-xlsx-free.html): 不用買 Office 也能開 .xlsx：用 Excel 網頁版（免費微軟帳號）、上傳到 Google 試算表，或直接丟給 AI 整理重點。先想清楚你只是要看，還是要改，再決定要不要買。
+- [Microsoft 365 漲價要不要續訂？先看你一年用了幾次](https://shuozhong.github.io/k/m365-renew.html): Microsoft 365 個人版一年 NT$3,090（2025 年調漲前是 2,190），漲價主因是加入 AI 功能 Copilot。要不要續，先看自己這一年打開幾次、用來做什麼：只看檔、改小表格，免費網頁版可能就夠；每天做報表、要巨集，付費版才值得。
+- [Excel 出現 #REF! 是什麼意思？怎麼修](https://shuozhong.github.io/k/excel-ref-error.html): #REF! 是 Excel 在說「公式要找的那格不見了」，最常見的原因是刪掉了公式用到的欄或列。修法：先按 Ctrl+Z 還原刪除；來不及的話，點出錯的格子看公式，把 #REF! 那段改回正確的儲存格。看不懂可以截圖問 AI，改完自己挑幾格手算對一次。
 - [社畜工具箱](https://shuozhong.github.io/t/): 上班族免費小工具
 - [尾牙抽獎機](https://shuozhong.github.io/t/weiya-draw.html): 免費線上抽獎，名單貼上就能抽，資料不上傳
 - [2027 行事曆](https://shuozhong.github.io/t/2027-holidays.html): 民國 116 年全年月曆，121 天假、9 個連假、0 天補班與請假 CP 值排行
