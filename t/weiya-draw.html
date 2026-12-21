@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>尾牙抽獎程式｜免費線上抽獎，名單貼上就能抽（不用下載）｜有點說中我</title>
+<meta name="description" content="免費尾牙抽獎程式：貼上員工名單和獎項，一鍵抽獎、不重複中獎、可全螢幕投影，結果能複製或下載。不用下載、不用登入，名單只存在你的瀏覽器。">
+<link rel="canonical" href="https://shuozhong.github.io/t/weiya-draw.html">
+<meta property="og:title" content="尾牙抽獎程式｜名單貼上就能抽"><meta property="og:description" content="免費、不用下載、不用登入，可全螢幕投影。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"尾牙抽獎程式","url":"https://shuozhong.github.io/t/weiya-draw.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"inLanguage":"zh-Hant"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"尾牙抽獎程式要錢嗎？要下載嗎？","acceptedAnswer":{"@type":"Answer","text":"免費，不用下載也不用登入，打開網頁就能用。"}},{"@type":"Question","name":"名單會被上傳嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。名單和結果只存在你自己的瀏覽器，關掉也不會傳到任何伺服器。"}},{"@type":"Question","name":"抽獎公平嗎？","acceptedAnswer":{"@type":"Answer","text":"使用瀏覽器內建的密碼學亂數（crypto.getRandomValues），每個人機率相同；勾選不重複中獎時，抽中的人會從名單移出。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JEP4HXQTTE');</script>
+<style>
+:root{--wall:#ECE8DD;--floor:#D9D1C3;--paper:#F7F3EB;--ink:#2B3A55;--or:#C95E26;--sage:#6B7C69;--mut:#6d7385}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit}.w{max-width:980px;margin:0 auto;padding:0 16px}
+.top .w{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}.brand{font-weight:900;font-size:20px;text-decoration:none}.brand em{font-style:normal;color:var(--or)}.top nav a{margin-left:12px;font-size:14px;font-weight:700;text-decoration:none;opacity:.75}
+h1{font-size:clamp(26px,6vw,40px);font-weight:900;line-height:1.25;margin:8px 0 4px}h1 mark{background:linear-gradient(transparent 58%,#f0b48f 58%);color:var(--or)}
+.sub{font-weight:700;margin:0 0 18px}
+.box{background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--floor)}
+.stage{background:var(--ink);color:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--floor);padding:22px 16px;text-align:center;position:relative;overflow:hidden}
+.prize{display:inline-block;background:var(--or);font-weight:900;padding:2px 14px;font-size:18px}
+.left{font-size:14px;opacity:.8;margin:6px 0 0}
+.name{font-size:clamp(40px,11vw,96px);font-weight:900;line-height:1.2;margin:18px 0;min-height:1.2em;letter-spacing:.04em;word-break:break-all}
+.name.win{color:#ffd9c2;animation:pop .4s}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.go{font:inherit;font-weight:900;font-size:24px;background:var(--or);color:#fff;border:3px solid #fff;padding:10px 44px;cursor:pointer;box-shadow:4px 4px 0 #000}
+.go:active{transform:translate(4px,4px);box-shadow:none}.go:disabled{opacity:.4;cursor:default}
+.tools{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}.tools button{font:inherit;font-size:14px;font-weight:700;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;padding:4px 12px;cursor:pointer}
+canvas{position:absolute;inset:0;pointer-events:none}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}
+.grid .box{padding:14px}.grid h2{font-size:18px;font-weight:900;margin:0 0 6px}.grid h2 small{font-size:12px;color:var(--mut);font-weight:700;margin-left:6px}
+textarea{width:100%;height:210px;font:inherit;font-size:15px;border:2px solid var(--ink);background:#fff;padding:8px;resize:vertical}
+.opt{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700;margin-top:8px}.opt input{accent-color:var(--or);width:18px;height:18px}
+.res ol{margin:0;padding-left:0;list-style:none;max-height:240px;overflow:auto}.res li{border-bottom:2px dashed var(--floor);padding:4px 0;font-weight:700;font-size:15px}.res li b{color:var(--or);margin-right:6px}
+.res .btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.res .btns button,.mini{font:inherit;font-size:13px;font-weight:900;background:#fff;border:2px solid var(--ink);padding:3px 10px;cursor:pointer;color:var(--ink)}
+.cnt{font-size:13px;color:var(--mut);font-weight:700;margin:4px 0 0}
+h2.s{font-size:24px;font-weight:900;margin:40px 0 10px}
+details{border-bottom:2px dashed var(--floor);padding:10px 0}summary{font-weight:900;cursor:pointer}details p{margin:6px 0 0;font-size:15px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tips div{padding:12px}.tips b{display:block;font-weight:900}.tips span{font-size:14px}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:16px;margin-top:40px}.ch .q{font-size:20px;font-weight:900;line-height:1.4}.ch a{font-weight:900;color:var(--or)}
+.floor{background:var(--floor);margin-top:40px;padding:18px 0 26px;font-size:13px;font-weight:700}
+body.full .top,body.full .grid,body.full .after{display:none}body.full .stage{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;box-shadow:none}body.full .name{font-size:min(16vw,180px)}body.full .prize{font-size:32px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.tips{grid-template-columns:1fr}textarea{height:150px}}
+</style></head><body>
+<header class="top"><div class="w"><a class="brand" href="../">有點<em>說中</em>我</a><nav><a href="2027-holidays.html">2027 連假</a><a href="../#series">系列</a></nav></div></header>
+<main class="w">
+<h1>尾牙抽獎程式：<mark>名單貼上就能抽</mark></h1>
+<p class="sub">免費、不用下載、不用登入。名單只存在你的瀏覽器，可以全螢幕投影。</p>
+
+<section class="stage" id="stage"><canvas id="fx"></canvas>
+<span class="prize" id="prize">頭獎</span><p class="left" id="left"></p>
+<div class="name" id="name">準備好了嗎？</div>
+<button class="go" id="go" type="button">抽！</button>
+<div class="tools"><button type="button" id="full">全螢幕投影</button><button type="button" id="next">換下一個獎項</button><button type="button" id="undo">這位不在現場，重抽</button></div>
+</section>
+
+<div class="grid">
+<div class="box"><h2>1. 名單<small>一行一位</small></h2><textarea id="people" spellcheck="false">王小明 業務部
+林美華 生管
+陳大同 品保
+張雅婷 會計
+李志豪 製造一課
+黃怡君 採購
+吳建宏 倉管
+蔡佩珊 人資</textarea><p class="cnt" id="pc"></p>
+<label class="opt"><input type="checkbox" id="norep" checked>不重複中獎</label></div>
+<div class="box"><h2>2. 獎項<small>名稱＋空格＋數量</small></h2><textarea id="prizes" spellcheck="false">頭獎 1
+二獎 2
+三獎 3
+普獎 5</textarea><p class="cnt">由上往下抽；也可以倒過來先抽普獎。</p><button class="mini" type="button" id="rev">倒過來（先抽小獎）</button></div>
+<div class="box res"><h2>3. 中獎名單</h2><ol id="list"></ol><div class="btns"><button type="button" id="copy">複製結果</button><button type="button" id="csv">下載 Excel(CSV)</button><button type="button" id="reset">全部重來</button></div></div>
+</div>
+
+<div class="after">
+<h2 class="s">尾牙抽獎不冷場的 3 個小技巧</h2>
+<div class="tips">
+<div class="box"><b>先抽小獎</b><span>普獎先抽，人人有機會，氣氛先熱起來，頭獎留到最後。</span></div>
+<div class="box"><b>投影大字</b><span>按「全螢幕投影」，名字放到最大，後排也看得到。</span></div>
+<div class="box"><b>不在現場就重抽</b><span>事先講好規則，按「這位不在現場，重抽」，名額自動補回。</span></div>
+</div>
+
+<h2 class="s">常見問題</h2>
+<details><summary>尾牙抽獎程式要錢嗎？要下載嗎？</summary><p>免費，不用下載也不用登入，打開網頁就能用，手機也可以。</p></details>
+<details><summary>名單會被上傳嗎？</summary><p>不會。名單和結果只存在你自己的瀏覽器，不會傳到任何伺服器。</p></details>
+<details><summary>抽獎公平嗎？</summary><p>使用瀏覽器內建的密碼學亂數（crypto.getRandomValues），每個人機率相同；勾選不重複中獎時，抽中的人會從名單移出。</p></details>
+<details><summary>可以從 Excel 貼名單嗎？</summary><p>可以。直接從 Excel 複製一欄（或姓名＋部門兩欄）貼上，一行一位。</p></details>
+
+<div class="box ch"><svg width="56" height="64" viewBox="0 0 7 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="5" height="1" fill="#2B3A55"/><rect x="1" y="1" width="5" height="3" fill="#e8cfb4"/><rect x="4" y="1" width="1" height="2" fill="#2B3A55"/><rect x="0" y="4" width="7" height="3" fill="#C95E26"/><rect x="1" y="7" width="2" height="1" fill="#2B3A55"/><rect x="4" y="7" width="2" height="1" fill="#2B3A55"/></svg>
+<div><div class="q">抽完獎，明年還是一樣忙？</div>日常小事裡，藏著工作卡住的原因。<a href="../k/insert-order.html">插一張急單，後面要等多久 →</a></div></div>
+</div>
+</main>
+<footer class="floor"><div class="w">有點說中我｜日常小事裡，藏著工作卡住的原因｜製作：賦產科技 Flow Chain Tech｜<a href="../privacy.html">隱私說明</a></div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var g=function(n,p){try{gtag('event',n,p)}catch(e){}};
+var K='weiya-v1',S={won:[],pi:0,cnt:{}};
+try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s){$('people').value=s.people;$('prizes').value=s.prizes;S=s.S;$('norep').checked=s.norep}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify({people:$('people').value,prizes:$('prizes').value,S:S,norep:$('norep').checked}))}catch(e){}}
+function people(){return $('people').value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function prizes(){return $('prizes').value.split('\n').map(function(l){l=l.trim();if(!l)return null;var m=l.match(/^(.*?)[\s　]+(\d+)$/);return m?{n:m[1],c:+m[2]}:{n:l,c:1}}).filter(Boolean)}
+function pool(){var p=people();if(!$('norep').checked)return p;var w=S.won.map(function(x){return x.who});var used={};w.forEach(function(x){used[x]=(used[x]||0)+1});return p.filter(function(x){if(used[x]){used[x]--;return false}return true})}
+function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function cur(){var P=prizes();while(S.pi<P.length&&(S.cnt[P[S.pi].n]||0)>=P[S.pi].c)S.pi++;return P[S.pi]}
+function ui(){var p=cur(),po=pool();$('pc').textContent='共 '+people().length+' 位，還能抽 '+po.length+' 位';
+ if(!p){$('prize').textContent='全部抽完！';$('left').textContent='';$('go').disabled=true}else{$('prize').textContent=p.n;$('left').textContent='還有 '+(p.c-(S.cnt[p.n]||0))+' / '+p.c+' 名';$('go').disabled=!po.length}
+ var L=$('list');L.innerHTML='';S.won.slice().reverse().forEach(function(x){var li=document.createElement('li');var b=document.createElement('b');b.textContent=x.p;li.appendChild(b);li.appendChild(document.createTextNode(x.who));L.appendChild(li)});save()}
+var busy=false;
+function draw(){if(busy)return;var p=cur(),po=pool();if(!p||!po.length)return;busy=true;$('go').disabled=true;var n=$('name');n.classList.remove('win');
+ var t=0,steps=26,win=po[rnd(po.length)];(function tick(){if(t<steps){n.textContent=po[rnd(po.length)];t++;setTimeout(tick,40+t*t*0.5)}else{n.textContent=win;n.classList.add('win');S.won.push({p:p.n,who:win});S.cnt[p.n]=(S.cnt[p.n]||0)+1;boom();busy=false;ui();g('draw_use',{n:S.won.length})}})()}
+$('go').addEventListener('click',draw);
+document.addEventListener('keydown',function(e){if(e.code==='Space'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();draw()}if(e.key==='Escape'&&document.body.classList.contains('full'))$('full').click()});
+$('next').addEventListener('click',function(){var P=prizes();var p=cur();if(p){S.cnt[p.n]=p.c}ui()});
+$('undo').addEventListener('click',function(){var x=S.won.pop();if(!x)return;S.cnt[x.p]--;var P=prizes();S.pi=0;$('name').textContent='（'+x.who+' 不在，重抽）';$('name').classList.remove('win');ui()});
+$('reset').addEventListener('click',function(){S={won:[],pi:0,cnt:{}};$('name').textContent='準備好了嗎？';ui()});
+$('rev').addEventListener('click',function(){$('prizes').value=$('prizes').value.trim().split('\n').reverse().join('\n');S.pi=0;ui()});
+['people','prizes','norep'].forEach(function(i){$(i).addEventListener('input',function(){S.pi=0;ui()})});
+function txt(){return S.won.map(function(x){return x.p+'\t'+x.who}).join('\n')}
+$('copy').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(txt());$('copy').textContent='已複製';setTimeout(function(){$('copy').textContent='複製結果'},1500)});
+$('csv').addEventListener('click',function(){var c='\ufeff獎項,姓名\n'+S.won.map(function(x){return '"'+x.p.replace(/"/g,'""')+'","'+x.who.replace(/"/g,'""')+'"'}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='尾牙中獎名單.csv';a.click()});
+$('full').addEventListener('click',function(){var on=document.body.classList.toggle('full');$('full').textContent=on?'離開全螢幕（Esc）':'全螢幕投影';try{on?document.documentElement.requestFullscreen():document.fullscreenElement&&document.exitFullscreen()}catch(e){};fit();g('draw_full')});
+var cv=$('fx'),cx=cv.getContext('2d'),P=[];function fit(){cv.width=$('stage').clientWidth;cv.height=$('stage').clientHeight}
+window.addEventListener('resize',fit);fit();
+function boom(){fit();var C=['#C95E26','#E9B949','#F7F3EB','#6B7C69','#f0b48f'];for(var i=0;i<90;i++)P.push({x:cv.width/2,y:cv.height/2,vx:(Math.random()-.5)*14,vy:-Math.random()*12-2,s:6+Math.random()*6|0,c:C[i%5],l:70});if(P.length===90)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x|0,p.y|0,p.s,p.s);return p.l>0});if(P.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+ui();
+})();
+</script>
+</body></html>

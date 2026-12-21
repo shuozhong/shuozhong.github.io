@@ -43,7 +43,7 @@ def head(**k):
     k.setdefault('extra','');k.setdefault('ogt','article');return HEAD.format(**k)
 SER={'腦袋小劇場':'害怕、衝動、好奇，腦袋怎麼偷偷替我們做決定','卡住的地方':'流程、排程、改善，事情到底卡在哪一步','AI 跟我一起':'AI、紀錄、資料，怎麼讓它真的幫上忙'}
 (OUT/'k').mkdir(parents=True,exist_ok=True);(OUT/'games').mkdir(exist_ok=True)
-cards=[];urls=[BASE,BASE+'about.html',BASE+'games/breakfast.html']
+cards=[];urls=[BASE,BASE+'about.html',BASE+'games/breakfast.html',BASE+'t/weiya-draw.html',BASE+'t/2027-holidays.html']
 for p in P:
     if p.get('ep'):
         f=glob.glob(f"{SRC}/{p['ep']}_*_文案.md")[0];t=open(f,encoding='utf-8').read()
@@ -76,6 +76,7 @@ grid=''.join(f'<section><h3>{e(s)}</h3><p class="sm">{e(d)}</p><div class="cards
 idx=head(title='有點說中我｜日常小事裡，藏著工作卡住的原因',desc='從泡冷水、早餐店插單、自助餐結帳這些日常小事，看懂工作卡在哪一步。每篇附 1 分鐘影片、研究來源和今天就能試的做法。',url=BASE,root='',ld=ld,ogt='website')+f'''
 <main><div class="hero"><div class="w"><h1>日常小事裡，<br>藏著工作卡住的原因。</h1><p>泡冷水、明知會被電還想按、早餐店前面點了 20 份……每篇從一件你也做過的小事開始，配一支 1 分鐘影片，最後告訴你上班可以怎麼用。</p>
 <a class="game big" href="games/breakfast.html"><b>先玩 1 分鐘：早餐店插單</b><span>來了一張 20 份的單，你會怎麼做？</span></a></div></div>
+<div class="w"><section><h3>好用小工具</h3><p class="sm">免費、不用下載，打開就能用。</p><div class="cards"><a class="card" href="t/weiya-draw.html"><b>尾牙抽獎程式</b><span>名單貼上就能抽，可全螢幕投影，不重複中獎。</span></a><a class="card" href="t/2027-holidays.html"><b>2027 連假一覽＋請假攻略</b><span>9 個連假、0 天補班，春節請 5 休 16，一鍵加到行事曆。</span></a></div></section></div>
 <div class="w" id="series">{grid}
 <section class="two"><a href="{YT_A}"><small>YouTube</small><b>有點說中我</b><span>給上班族：生活小事 × 工作卡關</span></a><a href="{YT_B or '#'}"><small>YouTube</small><b>我也不知道（小賦）</b><span>給工廠、生管、老闆：現場的真話</span></a></section></div></main>'''+FOOT.format(yt=YT_A,root='')
 (OUT/'index.html').write_text(idx,encoding='utf-8')
@@ -88,5 +89,5 @@ about=head(title='關於我們｜有點說中我',desc='有點說中我和我也
 today=datetime.date.today().isoformat()
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n',encoding='utf-8')
 (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n',encoding='utf-8')
-(OUT/'llms.txt').write_text('# 有點說中我\n> 用日常小事解釋工作為什麼會卡住的繁體中文知識站（台灣）。每篇對應一支 1 分鐘 YouTube 影片，附研究來源和職場用法。由賦產科技 Flow Chain Tech 製作，專長精實生產與生管系統。\n\n'+'\n'.join(f'- [{p["q"]}]({BASE}k/{p["slug"]}.html): {p["a"]}' for p,_ in cards)+f'\n- [早餐店插單小遊戲]({BASE}games/breakfast.html): 1 分鐘體驗插單的代價\n- [關於我們]({BASE}about.html)\n',encoding='utf-8')
+(OUT/'llms.txt').write_text('# 有點說中我\n> 用日常小事解釋工作為什麼會卡住的繁體中文知識站（台灣）。每篇對應一支 1 分鐘 YouTube 影片，附研究來源和職場用法。由賦產科技 Flow Chain Tech 製作，專長精實生產與生管系統。\n\n'+'\n'.join(f'- [{p["q"]}]({BASE}k/{p["slug"]}.html): {p["a"]}' for p,_ in cards)+f'\n- [尾牙抽獎程式]({BASE}t/weiya-draw.html): 免費線上抽獎，名單貼上就能抽，資料不上傳\n- [2027 連假一覽]({BASE}t/2027-holidays.html): 民國 116 年 121 天假、9 個連假、0 天補班與請假攻略\n- [早餐店插單小遊戲]({BASE}games/breakfast.html): 1 分鐘體驗插單的代價\n- [關於我們]({BASE}about.html)\n',encoding='utf-8')
 print(len(cards),'pages')

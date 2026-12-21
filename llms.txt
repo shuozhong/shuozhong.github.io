@@ -13,5 +13,7 @@
 - [有沒有一個人無條件挺你？韌性從哪裡來](https://shuozhong.github.io/k/someone-backs-you.html): 夏威夷考艾島一個長期研究，追蹤 698 個孩子到 32 歲。高風險家庭的孩子裡，約三分之一仍長成有自信的大人，他們的共通點是身邊至少有一個人無條件接納他們。
 - [客戶問訂單做到哪，要問一個下午？訂單進度追不到的原因](https://shuozhong.github.io/k/order-tracking.html): 找不到單、問不到進度，通常不是人不努力，是流程看不見：訂單的狀態只存在某個人的腦袋、某本筆記或某張紙上。先把「每張單現在在哪一站」放到大家都看得到的地方，問進度就不用一站一站跑。
 - [什麼是自働化（Jidoka）？發現異常先停，別把錯往下送](https://shuozhong.github.io/k/jidoka-stop.html): 自働化（Jidoka）是豐田生產方式的兩大支柱之一：一發現異常就先停下來，不把不良往下一站送。停下來那幾秒有成本，但通常比錯一整批、等客戶發現再回頭處理便宜。
+- [尾牙抽獎程式](https://shuozhong.github.io/t/weiya-draw.html): 免費線上抽獎，名單貼上就能抽，資料不上傳
+- [2027 連假一覽](https://shuozhong.github.io/t/2027-holidays.html): 民國 116 年 121 天假、9 個連假、0 天補班與請假攻略
 - [早餐店插單小遊戲](https://shuozhong.github.io/games/breakfast.html): 1 分鐘體驗插單的代價
 - [關於我們](https://shuozhong.github.io/about.html)
