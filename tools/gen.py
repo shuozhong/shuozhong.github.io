@@ -36,14 +36,14 @@ HEAD='''<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}site.css">{extra}<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","G-JEP4HXQTTE");document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a");if(a&&/flowchaintech|line[.]me|lin[.]ee|youtube[.]com/.test(a.href))gtag("event","outbound_click",{{link_url:a.href,page:location.pathname}})}});</script>
 <script type="application/ld+json">{ld}</script></head><body>
-<header class="top"><div class="w"><a class="brand" href="{root}">有點說中我</a><nav><a href="{root}#series">三個系列</a><a href="{root}games/breakfast.html">小遊戲</a><a href="{root}about.html">關於我們</a></nav></div></header>'''
+<header class="top"><div class="w"><a class="brand" href="{root}">有點說中我</a><nav><a href="{root}#series">說中系列</a><a href="{root}t/">社畜工具箱</a><a href="{root}games/breakfast.html">小遊戲</a><a href="{root}about.html">關於我們</a></nav></div></header>'''
 FOOT='''<footer><div class="w"><p><b>有點說中我</b>：日常小事裡，藏著工作卡住的原因。<br><b>我也不知道</b>：小賦講工廠現場的真話。</p>
 <p><a href="{yt}">YouTube：有點說中我</a><a href="{root}about.html">關於我們</a><a href="https://www.flowchaintech.com/chat">想詢問</a><a href="{root}privacy.html">隱私說明</a></p><p class="sm">製作：賦產科技 Flow Chain Tech。研究和數字都附來源，查不到的不寫。</p></div></footer></body></html>'''
 def head(**k):
     k.setdefault('extra','');k.setdefault('ogt','article');return HEAD.format(**k)
 SER={'腦袋小劇場':'害怕、衝動、好奇，腦袋怎麼偷偷替我們做決定','卡住的地方':'流程、排程、改善，事情到底卡在哪一步','AI 跟我一起':'AI、紀錄、資料，怎麼讓它真的幫上忙'}
 (OUT/'k').mkdir(parents=True,exist_ok=True);(OUT/'games').mkdir(exist_ok=True)
-cards=[];urls=[BASE,BASE+'about.html',BASE+'games/breakfast.html',BASE+'t/weiya-draw.html',BASE+'t/2027-holidays.html']
+cards=[];urls=[BASE,BASE+'about.html',BASE+'games/breakfast.html',BASE+'t/',BASE+'t/weiya-draw.html',BASE+'t/2027-holidays.html']
 for p in P:
     if p.get('ep'):
         f=glob.glob(f"{SRC}/{p['ep']}_*_文案.md")[0];t=open(f,encoding='utf-8').read()
@@ -76,7 +76,7 @@ grid=''.join(f'<section><h3>{e(s)}</h3><p class="sm">{e(d)}</p><div class="cards
 idx=head(title='有點說中我｜日常小事裡，藏著工作卡住的原因',desc='從泡冷水、早餐店插單、自助餐結帳這些日常小事，看懂工作卡在哪一步。每篇附 1 分鐘影片、研究來源和今天就能試的做法。',url=BASE,root='',ld=ld,ogt='website')+f'''
 <main><div class="hero"><div class="w"><h1>日常小事裡，<br>藏著工作卡住的原因。</h1><p>泡冷水、明知會被電還想按、早餐店前面點了 20 份……每篇從一件你也做過的小事開始，配一支 1 分鐘影片，最後告訴你上班可以怎麼用。</p>
 <a class="game big" href="games/breakfast.html"><b>先玩 1 分鐘：早餐店插單</b><span>來了一張 20 份的單，你會怎麼做？</span></a></div></div>
-<div class="w"><section><h3>好用小工具</h3><p class="sm">免費、不用下載，打開就能用。</p><div class="cards"><a class="card" href="t/weiya-draw.html"><b>尾牙抽獎程式</b><span>名單貼上就能抽，可全螢幕投影，不重複中獎。</span></a><a class="card" href="t/2027-holidays.html"><b>2027 連假一覽＋請假攻略</b><span>9 個連假、0 天補班，春節請 5 休 16，一鍵加到行事曆。</span></a></div></section></div>
+<div class="w"><section><h3><a href="t/" style="text-decoration:none">社畜工具箱 →</a></h3><p class="sm">上班卡關，先拿工具。免費、免下載、免登入。</p><div class="cards"><a class="card" href="t/weiya-draw.html"><b>尾牙抽獎機</b><span>名單貼上就開抽，可投影、有音效。</span></a><a class="card" href="t/2027-holidays.html"><b>2027 行事曆＋請假 CP 值排行</b><span>全年月曆一頁看完，春節請 5 休 16。</span></a></div></section></div>
 <div class="w" id="series">{grid}
 <section class="two"><a href="{YT_A}"><small>YouTube</small><b>有點說中我</b><span>給上班族：生活小事 × 工作卡關</span></a><a href="{YT_B or '#'}"><small>YouTube</small><b>我也不知道（小賦）</b><span>給工廠、生管、老闆：現場的真話</span></a></section></div></main>'''+FOOT.format(yt=YT_A,root='')
 (OUT/'index.html').write_text(idx,encoding='utf-8')
