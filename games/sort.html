@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>料架整理｜把零件分類歸位的益智小遊戲（免費、無限關卡）｜有點說中我</title>
+<meta name="description" content="免費益智小遊戲「料架整理」：把混在一起的零件，一層一層搬到同一個料架。規則 3 秒懂、一關 1 分鐘，無限關卡＋每日一題。玩著玩著，就懂工廠 5S 的「整理、整頓」。">
+<link rel="canonical" href="https://shuozhong.github.io/games/sort.html">
+<meta property="og:title" content="料架整理｜你能把零件全部歸位嗎？"><meta property="og:description" content="規則 3 秒懂、一關 1 分鐘，無限關卡＋每日一題。"><meta property="og:image" content="https://shuozhong.github.io/img/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"料架整理","url":"https://shuozhong.github.io/games/sort.html","genre":"Puzzle","gamePlatform":"Web browser","inLanguage":"zh-Hant","isAccessibleForFree":true},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"5S 是什麼？","acceptedAnswer":{"@type":"Answer","text":"5S 是整理、整頓、清掃、清潔、素養，源自日本工廠的現場管理方法。整理是留下要用的，整頓是讓每樣東西有固定位置、拿得到也放得回去。"}},{"@type":"Question","name":"整理和整頓有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"整理是分出要和不要；整頓是把要的東西放到固定、好拿的位置。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JEP4HXQTTE');</script>
+<style>
+:root{--wall:#ECE8DD;--floor:#D9D1C3;--paper:#F7F3EB;--ink:#2B3A55;--or:#C95E26;--sage:#6B7C69;--mut:#6d7385}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;user-select:none}
+a{color:inherit}.w{max-width:560px;margin:0 auto;padding:0 14px}
+.top{border-bottom:2px solid var(--floor)}.top .w{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px;flex-wrap:wrap;max-width:760px}.brand{font-weight:900;font-size:19px;text-decoration:none}.brand em{font-style:normal;color:var(--or)}
+.tabs{display:flex;gap:4px}.tabs a{font-size:13px;font-weight:900;text-decoration:none;padding:3px 9px}.tabs a.on{background:var(--ink);color:#fff}
+.box{background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--floor)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 8px;gap:8px}
+h1{font-size:clamp(24px,6.5vw,34px);font-weight:900;margin:0;line-height:1.2}
+.head .lv{font-weight:900;text-align:right;white-space:nowrap}.head .lv b{font-size:24px;color:var(--or)}.head .lv small{display:block;font-size:12px;color:var(--mut)}
+.modes{display:flex;gap:6px;margin:0 0 10px}.modes button{flex:1;font:inherit;font-weight:900;font-size:14px;padding:6px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.modes button.on{background:var(--ink);color:#fff}
+.board{padding:18px 8px 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 8px;min-height:300px;align-content:center}
+.bin{width:58px;display:flex;flex-direction:column-reverse;gap:3px;padding:4px 4px 6px;background:#fff;border:3px solid var(--ink);border-top:none;cursor:pointer;position:relative;transition:transform .12s}
+.bin::after{content:"";position:absolute;left:-7px;right:-7px;bottom:-6px;height:5px;background:var(--ink)}
+.bin.sel{transform:translateY(-12px);border-color:var(--or)}.bin.sel::after{background:var(--or)}
+.bin.done{background:#e4e9e1}
+.slot{height:40px}
+.it{height:40px;border:2px solid var(--ink);display:grid;place-items:center}
+.it svg{width:24px;height:24px}
+.bin.sel .it.top{outline:3px solid var(--or);outline-offset:-1px}
+.bar{display:flex;gap:8px;justify-content:center;margin:12px 0 0;flex-wrap:wrap}
+.bar button{font:inherit;font-weight:900;font-size:14px;padding:6px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.bar button:disabled{opacity:.35}
+.bar .mv{font-weight:900;font-size:14px;align-self:center}
+.hint{text-align:center;font-weight:700;font-size:14px;margin:8px 0 0;min-height:1.6em;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(43,58,85,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal.on{display:flex}
+.modal .box{max-width:380px;width:100%;padding:20px;text-align:center}
+.modal h2{margin:0;font-size:26px;font-weight:900}
+.say{background:#fff;border:2px solid var(--ink);padding:10px 12px;font-weight:900;font-size:16px;margin:12px 0;text-align:left}.say small{display:block;font-size:12px;color:var(--or)}
+.mb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.mb button{font:inherit;font-weight:900;padding:9px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.mb .pri{background:var(--or);color:#fff;box-shadow:3px 3px 0 var(--ink);font-size:18px}
+.more{margin:28px 0 0}
+details{border-bottom:2px dashed var(--floor);padding:10px 0}summary{font-weight:900;cursor:pointer}details p{margin:6px 0 0;font-size:15px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.cards a{display:block;padding:12px;text-decoration:none;font-weight:900;line-height:1.4}.cards small{display:block;color:var(--or);font-size:12px}
+.floor{background:var(--floor);margin-top:36px;padding:16px 0 24px;font-size:13px;font-weight:700}
+@media(max-width:400px){.bin{width:52px}.board{gap:12px 6px}}
+</style></head><body>
+<header class="top"><div class="w"><a class="brand" href="../">有點<em>說中</em>我</a><nav class="tabs"><a href="../#series">說中系列</a><a href="../t/">社畜工具箱</a><a class="on" href="./sort.html">小遊戲</a></nav></div></header>
+<main class="w">
+<div class="head"><h1>料架整理</h1><div class="lv" id="lvw">第 <b id="lv">1</b> 關<small id="lvs">點一個料架，再點要放的地方</small></div></div>
+<div class="modes"><button id="mLv" class="on" type="button">闖關（無限）</button><button id="mDay" type="button">每日一題</button></div>
+<div class="box board" id="board"></div>
+<div class="bar"><span class="mv"><span id="mv">0</span> 步</span><button id="undo" type="button">↶ 上一步（<span id="un">3</span>）</button><button id="restart" type="button">重來</button></div>
+<p class="hint" id="hint">同一種零件放同一格。只能疊在一樣的上面，或放空格。</p>
+<section class="more">
+<details><summary>5S 是什麼？</summary><p>整理、整頓、清掃、清潔、素養，源自日本工廠的現場管理。整理是留下要用的，整頓是讓每樣東西有固定位置，拿得到也放得回去。</p></details>
+<details><summary>整理和整頓有什麼不同？</summary><p>整理是分出要和不要；整頓是把要的東西放到固定、好拿的位置。這個遊戲練的就是整頓。</p></details>
+<div class="cards"><a class="box" href="stuck.html"><small>30 秒小遊戲</small>哪裡卡住了？</a><a class="box" href="../t/"><small>全部工具</small>社畜工具箱 →</a></div>
+</section>
+</main>
+<footer class="floor"><div class="w">有點說中我｜日常小事裡，藏著工作卡住的原因｜製作：賦產科技 Flow Chain Tech｜<a href="../privacy.html">隱私說明</a></div></footer>
+<div class="modal" id="win"><div class="box"><h2 id="wT">全部歸位！</h2><p id="wM" style="margin:4px 0 0;font-weight:700"></p><div class="say"><small>說中一句</small><span id="wL"></span></div><div class="mb"><button id="wShare" type="button">分享</button><button class="pri" id="wN" type="button">下一關 →</button></div></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};var g=function(n,p){try{gtag('event',n,p)}catch(e){}};
+var CAP=4;
+// 零件：顏色＋圖形（色弱也分得出）
+var C=['#C95E26','#6B7C69','#2B3A55','#E9B949','#9aa7bd','#b5714a','#d99a9a','#7fa7a0'];
+var SH=['<circle cx="12" cy="12" r="6" fill="#fff"/>','<rect x="7" y="7" width="10" height="10" fill="#fff"/>','<path d="M12 5l7 13H5z" fill="#fff"/>','<path d="M5 12h14M12 5v14" stroke="#2B3A55" stroke-width="4"/>','<path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="4"/>','<rect x="5" y="9" width="14" height="6" fill="#fff"/>','<path d="M12 4l8 8-8 8-8-8z" fill="#fff"/>','<circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="3"/>'];
+var NAME=['齒輪','電池','螺絲','線材','板材','木箱','手套','墊片'];
+var SAY=['整頓就是：每樣東西都有固定的家。','找東西的時間，是最看不見的浪費。','放回原位，下一個人才拿得到。','空出一格，整理起來快很多。','先整理（分出要的），再整頓（放好位置）。','亂不是一天變亂的，整齊也是一步一步來。','現場整齊，問題一眼就看得到。','少走一步，每天就省下好幾分鐘。'];
+var K='sort-v1',SV={};try{SV=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}SV.lv=SV.lv||1;
+function save(){try{localStorage.setItem(K,JSON.stringify(SV))}catch(e){}}
+function rngF(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function seedOf(s){var h=0;for(var i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return h}
+function solved(B){return B.every(function(b){return b.length===0||(b.length===CAP&&b.every(function(x){return x===b[0]}))})}
+function canMove(B,a,c){if(a===c||!B[a].length||B[c].length>=CAP)return false;var t=B[a][B[a].length-1];if(B[c].length&&B[c][B[c].length-1]!==t)return false;
+ if(!B[c].length&&B[a].every(function(x){return x===t}))return false;return true}
+function doMove(B,a,c){var t=B[a][B[a].length-1],n=0;while(B[a].length&&B[a][B[a].length-1]===t&&B[c].length<CAP){B[c].push(B[a].pop());n++}return n}
+function key(B){return B.map(function(b){return b.join('')}).sort().join('|')}
+function solvable(B0){var seen={},n=0,stack=[B0.map(function(b){return b.slice()})];
+ while(stack.length){var B=stack.pop();if(solved(B))return true;if(++n>40000)return false;var k=key(B);if(seen[k])continue;seen[k]=1;
+  for(var a=0;a<B.length;a++)for(var c=0;c<B.length;c++)if(canMove(B,a,c)){var nb=B.map(function(b){return b.slice()});doMove(nb,a,c);if(!seen[key(nb)])stack.push(nb)}}
+ return false}
+function gen(level,R){var k=Math.min(8,3+Math.floor((level-1)/3)),empty=level>=20?1:2;if(level>=20&&k<8)empty=2;
+ for(var tr=0;tr<60;tr++){var items=[];for(var i=0;i<k;i++)for(var j=0;j<CAP;j++)items.push(i);
+  for(i=items.length-1;i>0;i--){var r=Math.floor(R()*(i+1));var t=items[i];items[i]=items[r];items[r]=t}
+  var B=[];for(i=0;i<k;i++)B.push(items.slice(i*CAP,i*CAP+CAP));for(i=0;i<empty;i++)B.push([]);
+  if(B.some(function(b){return b.length===CAP&&b.every(function(x){return x===b[0]})}))continue;
+  if(solvable(B))return B}
+ return B}
+var mode='lv',B,B0,sel=-1,mv,undoLeft,hist,level;
+function it(x,top){return '<div class="it'+(top?' top':'')+'" style="background:'+C[x]+'" title="'+NAME[x]+'"><svg viewBox="0 0 24 24">'+SH[x]+'</svg></div>'}
+function render(){var h='';B.forEach(function(b,i){var full=b.length===CAP&&b.every(function(x){return x===b[0]});h+='<div class="bin'+(i===sel?' sel':'')+(full?' done':'')+'" data-i="'+i+'">';
+ for(var j=0;j<CAP;j++)h+=j<b.length?it(b[j],j===b.length-1):'<div class="slot"></div>';h+='</div>'});$('board').innerHTML=h;
+ $('mv').textContent=mv;$('un').textContent=undoLeft;$('undo').disabled=!hist.length||undoLeft<1}
+function load(L,R){level=L;B=gen(L,R);B0=B.map(function(b){return b.slice()});sel=-1;mv=0;undoLeft=3;hist=[];
+ $('lvw').innerHTML=(mode==='lv'?'第 <b>'+L+'</b> 關':'<b>今日一題</b>')+'<small>點一個料架，再點要放的地方</small>';render();$('hint').textContent=mode==='lv'&&L===1?'同一種零件放同一格。只能疊在一樣的上面，或放空格。':' '}
+$('board').addEventListener('click',function(e){var el=e.target.closest('.bin');if(!el)return;var i=+el.dataset.i;
+ if(sel<0){if(B[i].length){sel=i;render()}return}
+ if(i===sel){sel=-1;render();return}
+ if(canMove(B,sel,i)){hist.push(B.map(function(b){return b.slice()}));doMove(B,sel,i);mv++;sel=-1;render();if(solved(B))win()}
+ else{if(B[i].length){sel=i}else sel=-1;render()}});
+$('undo').addEventListener('click',function(){if(!hist.length||undoLeft<1)return;B=hist.pop();undoLeft--;sel=-1;render()});
+$('restart').addEventListener('click',function(){B=B0.map(function(b){return b.slice()});sel=-1;mv=0;hist=[];undoLeft=3;render()});
+function win(){var s=SAY[(level-1)%SAY.length];
+ if(mode==='lv'){SV.lv=level+1;save();$('wT').textContent='全部歸位！';$('wM').textContent='第 '+level+' 關，'+mv+' 步';$('wN').textContent='下一關 →'}
+ else{SV.d=SV.d||{};var prev=SV.d[today()];SV.d[today()]=prev?Math.min(prev,mv):mv;save();$('wT').textContent='今日料架完成！';$('wM').textContent=mv+' 步'+(prev?'（最佳 '+SV.d[today()]+' 步）':'');$('wN').textContent='回去闖關 →'}
+ $('wL').textContent=s;setTimeout(function(){$('win').classList.add('on')},350);g('sort_win',{mode:mode,level:mode==='lv'?level:today(),moves:mv})}
+$('wN').addEventListener('click',function(){$('win').classList.remove('on');if(mode==='day'){mode='lv';tab()}load(SV.lv,Math.random)});
+$('wShare').addEventListener('click',function(){var txt=(mode==='lv'?'料架整理 第 '+level+' 關過了！':'料架整理｜今日一題 '+mv+' 步')+'\n零件全部歸位，你能更少步嗎？ https://shuozhong.github.io/games/sort.html';
+ if(navigator.share)navigator.share({text:txt}).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(txt);$('wShare').textContent='已複製！'}g('game_share',{game:'sort'})});
+function tab(){$('mLv').classList.toggle('on',mode==='lv');$('mDay').classList.toggle('on',mode==='day')}
+$('mLv').addEventListener('click',function(){mode='lv';tab();load(SV.lv,Math.random)});
+$('mDay').addEventListener('click',function(){mode='day';tab();load(13,rngF(seedOf('sort'+today())));g('daily_open',{game:'sort'})});
+window.__gen=gen;window.__solvable=solvable;window.__rng=rngF;
+load(SV.lv,Math.random);
+})();
+</script>
+</body></html>
