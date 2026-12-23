@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>料架整理｜把零件分類歸位的益智小遊戲（免費、無限關卡）｜有點說中我</title>
-<meta name="description" content="免費益智小遊戲「料架整理」：把混在一起的零件，一層一層搬到同一個料架。規則 3 秒懂、一關 1 分鐘，無限關卡＋每日一題。玩著玩著，就懂工廠 5S 的「整理、整頓」。">
+<meta name="description" content="免費益智小遊戲「料架整理」：把混在一起的零件，一層一層搬到同一個料架。規則 3 秒懂、一關 1 分鐘，無限關卡＋每日一題。從亂變整齊，就是停不下來。">
 <link rel="canonical" href="https://shuozhong.github.io/games/sort.html">
 <meta property="og:title" content="料架整理｜你能把零件全部歸位嗎？"><meta property="og:description" content="規則 3 秒懂、一關 1 分鐘，無限關卡＋每日一題。"><meta property="og:image" content="https://shuozhong.github.io/img/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"料架整理","url":"https://shuozhong.github.io/games/sort.html","genre":"Puzzle","gamePlatform":"Web browser","inLanguage":"zh-Hant","isAccessibleForFree":true},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"5S 是什麼？","acceptedAnswer":{"@type":"Answer","text":"5S 是整理、整頓、清掃、清潔、素養，源自日本工廠的現場管理方法。整理是留下要用的，整頓是讓每樣東西有固定位置、拿得到也放得回去。"}},{"@type":"Question","name":"整理和整頓有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"整理是分出要和不要；整頓是把要的東西放到固定、好拿的位置。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"料架整理","url":"https://shuozhong.github.io/games/sort.html","genre":"Puzzle","gamePlatform":"Web browser","inLanguage":"zh-Hant","isAccessibleForFree":true},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"為什麼整理類遊戲讓人停不下來？","acceptedAnswer":{"@type":"Answer","text":"每一步畫面都會變整齊一點，差一點就好的感覺會讓人想再試一次。"}},{"@type":"Question","name":"整理到一半反而更亂，正常嗎？","acceptedAnswer":{"@type":"Answer","text":"正常。要先把東西搬開、騰出空間，才排得整齊。"}}]}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JEP4HXQTTE');</script>
 <style>
 :root{--wall:#ECE8DD;--floor:#D9D1C3;--paper:#F7F3EB;--ink:#2B3A55;--or:#C95E26;--sage:#6B7C69;--mut:#6d7385}
@@ -52,8 +52,8 @@ details{border-bottom:2px dashed var(--floor);padding:10px 0}summary{font-weight
 <div class="bar"><span class="mv"><span id="mv">0</span> 步</span><button id="undo" type="button">↶ 上一步（<span id="un">3</span>）</button><button id="restart" type="button">重來</button></div>
 <p class="hint" id="hint">同一種零件放同一格。只能疊在一樣的上面，或放空格。</p>
 <section class="more">
-<details><summary>5S 是什麼？</summary><p>整理、整頓、清掃、清潔、素養，源自日本工廠的現場管理。整理是留下要用的，整頓是讓每樣東西有固定位置，拿得到也放得回去。</p></details>
-<details><summary>整理和整頓有什麼不同？</summary><p>整理是分出要和不要；整頓是把要的東西放到固定、好拿的位置。這個遊戲練的就是整頓。</p></details>
+<details><summary>為什麼整理類遊戲讓人停不下來？</summary><p>每一步畫面都會變整齊一點，「差一點就好」的感覺會讓人想再試一次。工作也一樣，看得到進度的事最容易做完。</p></details>
+<details><summary>整理到一半反而更亂，正常嗎？</summary><p>正常。要先把東西搬開、騰出空間，才排得整齊。很多改變也是這樣，過程中看起來比原本更亂。</p></details>
 <div class="cards"><a class="box" href="stuck.html"><small>30 秒小遊戲</small>哪裡卡住了？</a><a class="box" href="../t/"><small>全部工具</small>社畜工具箱 →</a></div>
 </section>
 </main>
@@ -69,7 +69,7 @@ var NEWS={8:'新規則：被蓋住的零件看不到，搬開才知道是什麼�
 var C=['#C95E26','#6B7C69','#2B3A55','#E9B949','#9aa7bd','#b5714a','#d99a9a','#7fa7a0'];
 var SH=['<circle cx="12" cy="12" r="6" fill="#fff"/>','<rect x="7" y="7" width="10" height="10" fill="#fff"/>','<path d="M12 5l7 13H5z" fill="#fff"/>','<path d="M5 12h14M12 5v14" stroke="#2B3A55" stroke-width="4"/>','<path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="4"/>','<rect x="5" y="9" width="14" height="6" fill="#fff"/>','<path d="M12 4l8 8-8 8-8-8z" fill="#fff"/>','<circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="3"/>'];
 var NAME=['齒輪','電池','螺絲','線材','板材','木箱','手套','墊片'];
-var SAY=['整頓就是：每樣東西都有固定的家。','找東西的時間，是最看不見的浪費。','放回原位，下一個人才拿得到。','空出一格，整理起來快很多。','先整理（分出要的），再整頓（放好位置）。','亂不是一天變亂的，整齊也是一步一步來。','現場整齊，問題一眼就看得到。','少走一步，每天就省下好幾分鐘。'];
+var SAY=['你剛剛先搬的，是最好搬的，還是最該搬的？','空出來的那一格，比多一個料架還好用。','整理到一半最亂，這很正常，別在這時放棄。','卡住的時候，先退一步，常常比硬塞快。','同一種東西分散在三個地方，就等於要找三次。','最後幾步特別順，是因為前面你已經把路鋪好了。','看不到的東西，最容易被放錯地方。','你猶豫最久的那一步，通常就是關鍵的一步。'];
 var K='sort-v1',SV={};try{SV=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}SV.lv=SV.lv||1;
 function save(){try{localStorage.setItem(K,JSON.stringify(SV))}catch(e){}}
 function rngF(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
