@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>瓶頸大師｜找出最慢的那一站，調人讓產量衝上去（免費益智小遊戲）｜社畜工具箱</title>
+<meta name="description" content="免費益智小遊戲「瓶頸大師」：產線上哪一站最慢？用最少步數調動人力、用改善卡，把每小時產量衝到目標。12 關＋每日一題，玩完就懂什麼是瓶頸。">
+<link rel="canonical" href="https://shuozhong.github.io/games/bottleneck.html">
+<meta property="og:title" content="瓶頸大師｜你能用幾步讓產量衝上去？"><meta property="og:description" content="12 關＋每日一題，玩完就懂什麼是瓶頸。"><meta property="og:image" content="https://shuozhong.github.io/img/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"瓶頸大師","url":"https://shuozhong.github.io/games/bottleneck.html","genre":"Puzzle","gamePlatform":"Web browser","inLanguage":"zh-Hant","isAccessibleForFree":true,"description":"調動產線人力、找出瓶頸，讓每小時產量達標的益智遊戲。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什麼是瓶頸？","acceptedAnswer":{"@type":"Answer","text":"整條流程裡最慢的那一站。整體產量由它決定，其他站再快也只會多出等待和堆積。"}},{"@type":"Question","name":"在不是瓶頸的地方加人有用嗎？","acceptedAnswer":{"@type":"Answer","text":"沒有。產量不會變，只會讓那一站更常閒著，或讓半成品堆在瓶頸前面。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEP4HXQTTE"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JEP4HXQTTE');</script>
+<style>
+:root{--wall:#ECE8DD;--floor:#D9D1C3;--paper:#F7F3EB;--ink:#2B3A55;--or:#C95E26;--sage:#6B7C69;--mut:#6d7385;--y:#E9B949}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:inherit}.w{max-width:760px;margin:0 auto;padding:0 14px}
+.top{border-bottom:2px solid var(--floor)}.top .w{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px;flex-wrap:wrap}.brand{font-weight:900;font-size:19px;text-decoration:none}.brand em{font-style:normal;color:var(--or)}
+.tabs{display:flex;gap:4px}.tabs a{font-size:13px;font-weight:900;text-decoration:none;padding:3px 9px;border:2px solid transparent}.tabs a.on{background:var(--ink);color:#fff}
+h1{font-size:clamp(24px,6vw,34px);font-weight:900;margin:12px 0 0;line-height:1.25}h1 mark{background:linear-gradient(transparent 58%,#f0b48f 58%);color:var(--or)}
+.sub{margin:2px 0 10px;font-weight:700;font-size:15px}
+.box{background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--floor)}
+.modes{display:flex;gap:8px;margin:10px 0}.modes button{flex:1;font:inherit;font-weight:900;padding:8px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.modes button.on{background:var(--ink);color:#fff}
+.hud{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;align-items:center}
+.lv{font-weight:900;font-size:18px}.lv small{display:block;font-size:13px;color:var(--mut)}
+.mv{text-align:right;font-weight:900}.mv b{font-size:22px;color:var(--or)}.mv small{display:block;font-size:12px;color:var(--mut)}
+.meter{grid-column:1/-1}.meter .t{display:flex;justify-content:space-between;font-weight:900;font-size:14px}.meter .t b{color:var(--or);font-size:18px}
+.bar{height:16px;background:var(--floor);border:2px solid var(--ink);position:relative;margin-top:2px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--sage);transition:width .35s steps(8)}.bar u{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--or)}
+.bar.ok i{background:var(--or)}
+.line{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:16px 8px;margin:18px 0 8px;padding:6px 2px 6px}
+.st{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--floor);padding:8px 6px;text-align:center;position:relative;cursor:default;display:flex;flex-direction:column}
+.st.bn{border-color:var(--or);box-shadow:4px 4px 0 #f0b48f}
+.st .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--or);color:#fff;font-size:11px;font-weight:900;padding:0 6px;white-space:nowrap;display:none}.st.bn .tag{display:block}
+.st h3{margin:2px 0 0;font-size:15px;font-weight:900}
+.st .sec{font-size:22px;font-weight:900;line-height:1.2}.st.bn .sec{color:var(--or)}.st .sec small{font-size:11px;color:var(--mut);font-weight:700;display:block}
+.st .mach{font-size:11px;font-weight:900;color:#fff;background:var(--ink);display:inline-block;padding:0 5px;margin:2px auto 0}
+.st .imp{font-size:11px;font-weight:900;color:#fff;background:var(--sage);display:inline-block;padding:0 5px;margin:2px auto 0}
+.ppl{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:30px;margin:6px 0}
+.ppl svg{width:16px;height:24px}
+.pile{height:12px;display:flex;justify-content:center;gap:2px;margin-bottom:4px}.pile i{width:8px;height:8px;background:var(--y);border:1px solid var(--ink);animation:bob 1s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.ctl{display:flex;gap:4px;margin-top:auto}.ctl button{flex:1;font:inherit;font-size:20px;font-weight:900;line-height:1;padding:6px 0;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.ctl button:disabled{opacity:.3;cursor:default}.ctl button:active:not(:disabled){background:var(--floor)}
+.st.pick{outline:3px dashed var(--sage);outline-offset:2px;cursor:pointer}
+.arrow{align-self:center;font-weight:900;color:var(--mut);flex:none}
+.tray{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 0}
+.chip{font-weight:900;font-size:14px;border:2px solid var(--ink);background:var(--paper);padding:4px 10px}
+.chip b{color:var(--or)}
+.tray button{font:inherit;font-weight:900;font-size:14px;padding:5px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.tray button.card{background:var(--sage);color:#fff}.tray button.card.on{outline:3px solid var(--or)}.tray button:disabled{opacity:.35}
+.hint{font-size:14px;font-weight:700;margin:10px 0 0;min-height:1.6em}
+.lvls{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 0}.lvls button{font:inherit;font-weight:900;padding:6px 0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;font-size:14px;line-height:1.2}
+.lvls button small{display:block;font-size:10px;color:var(--or);letter-spacing:-1px}.lvls button.cur{background:var(--ink);color:#fff}.lvls button:disabled{opacity:.35;cursor:default}
+.modal{position:fixed;inset:0;background:rgba(43,58,85,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal.on{display:flex}
+.modal .box{max-width:420px;width:100%;padding:20px;text-align:center}
+.stars{font-size:40px;letter-spacing:6px;color:var(--y);text-shadow:2px 2px 0 var(--ink)}.stars s{text-decoration:none;color:var(--floor);text-shadow:none}
+.modal h2{margin:4px 0;font-size:24px;font-weight:900}
+.say{background:#fff;border:2px solid var(--ink);padding:10px 12px;font-weight:900;font-size:17px;margin:12px 0;text-align:left}.say small{display:block;font-size:12px;color:var(--or)}
+.mb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.mb button,.mb a{font:inherit;font-weight:900;padding:9px 16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none}.mb .pri{background:var(--or);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.how{margin-top:30px}.how h2{font-size:21px;font-weight:900;margin:0 0 8px}
+.how ol{margin:0;padding-left:20px;font-weight:700}
+details{border-bottom:2px dashed var(--floor);padding:10px 0}summary{font-weight:900;cursor:pointer}details p{margin:6px 0 0;font-size:15px}
+.ch{padding:14px 16px;margin-top:28px}.ch .q{font-size:18px;font-weight:900}.ch a{font-weight:900;color:var(--or)}
+.floor{background:var(--floor);margin-top:36px;padding:16px 0 24px;font-size:13px;font-weight:700}
+@media(max-width:560px){.line{grid-template-columns:repeat(min(var(--n,4),3),1fr)}.lvls{grid-template-columns:repeat(6,1fr)}}
+</style></head><body>
+<header class="top"><div class="w"><a class="brand" href="../">有點<em>說中</em>我</a><nav class="tabs"><a href="../#series">說中系列</a><a href="../t/">社畜工具箱</a><a class="on" href="./bottleneck.html">小遊戲</a></nav></div></header>
+<main class="w">
+<h1>瓶頸大師：<mark>你能用幾步讓產量衝上去？</mark></h1>
+<p class="sub">調人、用改善卡，把每小時產量拉到目標。步數越少，星星越多。</p>
+<div class="modes"><button id="mLv" class="on" type="button">闖關（12 關）</button><button id="mDay" type="button">每日一題</button></div>
+
+<section class="box hud">
+<div class="lv" id="lvT">第 1 關<small id="lvS"></small></div>
+<div class="mv"><b id="mvN">0</b> 步<small id="par"></small></div>
+<div class="meter"><div class="t"><span>每小時產量 <b id="now">0</b> 個</span><span>目標 <span id="goal">0</span> 個</span></div><div class="bar" id="bar"><i id="barI"></i><u id="barU"></u></div></div>
+</section>
+
+<div class="line" id="line"></div>
+<div class="tray"><span class="chip">待命 <b id="pool">0</b> 人</span><button class="card" id="card" type="button">改善卡 ×<span id="cn">0</span></button><button id="undo" type="button">↶ 上一步</button><button id="reset" type="button">重來</button></div>
+<p class="hint" id="hint"></p>
+<div class="lvls" id="lvls"></div>
+
+<section class="how">
+<h2>怎麼玩</h2>
+<ol><li>每一站下面的數字是「做一個要幾秒」，最慢的那站就是<b>瓶頸</b>。</li><li>按「−」把人調到待命，再按別站的「+」補進去，每補一次算 1 步。</li><li>機器站加人沒用，要用<b>改善卡</b>（時間砍半，算 1 步）。</li></ol>
+<details><summary>什麼是瓶頸？</summary><p>整條流程裡最慢的那一站。整體產量由它決定，其他站再快，也只會多出等待和堆積。</p></details>
+<details><summary>在不是瓶頸的地方加人有用嗎？</summary><p>沒有。產量不會變，只會讓那一站更常閒著，或讓半成品堆在瓶頸前面。</p></details>
+</section>
+<div class="box ch"><div class="q">現實中的瓶頸，常常不在你以為的地方。</div>大家都很忙，事情還是卡住？<a href="../k/bottleneck.html">找出最慢的那一站 →</a></div>
+</main>
+<footer class="floor"><div class="w">有點說中我｜日常小事裡，藏著工作卡住的原因｜製作：賦產科技 Flow Chain Tech｜<a href="../privacy.html">隱私說明</a></div></footer>
+
+<div class="modal" id="win"><div class="box">
+<div class="stars" id="wS"></div><h2 id="wT">過關！</h2><p id="wM" style="margin:0;font-weight:700"></p>
+<div class="say"><small>說中一句</small><span id="wL"></span></div>
+<div class="mb"><button id="wR" type="button">再挑戰更少步</button><button id="wShare" type="button">分享成績</button><button class="pri" id="wN" type="button">下一關 →</button></div>
+</div></div>
+
+<script>
+(function(){
+var LV=[
+{t:'最慢的那一站',s:[['備料',20],['組裝',60],['包裝',20]],p:[2,1,2],c:0,l:'產量看最慢的那一站，不是看大家多忙。'},
+{t:'幫錯地方沒用',s:[['切割',30],['焊接',45],['烤漆',90],['檢驗',30]],p:[2,2,1,3],c:0,l:'在不是瓶頸的地方加人，只會多出等待。'},
+{t:'加人加不動',s:[['備料',30],['沖壓',40,1],['組裝',60],['包裝',30]],p:[3,1,1,2],c:1,l:'機器卡住的站，加人沒用，要改方法。'},
+{t:'瓶頸會搬家',s:[['洗菜',40],['切菜',60],['炒菜',80],['裝盒',30]],p:[3,1,1,2],c:0,l:'解決一個瓶頸，下一個就冒出來。'},
+{t:'新人報到',s:[['收件',20],['分類',50],['打包',70],['出貨',40]],p:[1,1,1,1],c:0,pool:3,l:'新人先派去最慢的地方，產量才會動。'},
+{t:'一張改善卡',s:[['印刷',45,1],['裁切',30],['裝訂',60],['包膜',20]],p:[2,1,1,3],c:1,l:'改善卡要用在瓶頸，用在別處等於浪費。'},
+{t:'五站產線',s:[['下料',30],['車床',50,1],['鑽孔',40],['組立',80],['測試',30]],p:[3,1,1,1,3],c:1,l:'先看整條線，再決定改哪裡。'},
+{t:'人人都很忙',s:[['接單',30],['報價',60],['設計',90],['打樣',60],['交件',30]],p:[3,3,1,1,2],c:0,l:'大家都很忙，不代表流程很順。'},
+{t:'兩張卡',s:[['投料',40,1],['成型',60,1],['冷卻',50],['修邊',40],['檢查',30]],p:[1,1,1,2,4],c:2,l:'機器瓶頸一個一個解，順序也有差。'},
+{t:'人少事多',s:[['揀貨',40],['覆核',30],['包裝',60],['貼標',20],['上車',50]],p:[1,1,1,1,1],c:1,pool:2,l:'人不夠的時候，更要先救瓶頸。'},
+{t:'六站大考',s:[['備料',30],['沖壓',45,1],['焊接',60],['烤漆',75],['組裝',90],['包裝',30]],p:[3,1,3,1,1,3],c:1,l:'產量是被最弱的一環決定的。'},
+{t:'廠長試煉',s:[['進料',20],['射出',60,1],['去毛邊',40],['印字',50,1],['組裝',100],['包裝',40]],p:[3,1,3,1,1,3],c:2,l:'看得見瓶頸，才改得動流程。'}
+];
+var $=function(i){return document.getElementById(i)};
+var g=function(n,p){try{gtag('event',n,p)}catch(e){}};
+var K='bn-v1',SV={};try{SV=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}SV.st=SV.st||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(SV))}catch(e){}}
+var mode='lv',L,cur,P,pool,cards,used,mv,hist,opt,cardMode=false,done=false;
+function tm(i,pp,u,lv){lv=lv||L;var w=lv.s[i][1]*(u[i]?0.5:1);return lv.s[i][2]?w:w/pp[i]}
+function thr(pp,u,lv){var m=0;for(var i=0;i<pp.length;i++)m=Math.max(m,tm(i,pp,u,lv));return Math.floor(3600/m+1e-9)}
+function comps(n,k){var out=[];(function r(a,left,i){if(i===k-1){if(left>=1)out.push(a.concat(left));return}for(var x=1;x<=left-(k-1-i);x++)r(a.concat(x),left-x,i+1)})([],n,0);return out}
+function solve(lv){var S=lv.s.length,N=lv.p.reduce(function(a,b){return a+b},0)+(lv.pool||0),C=lv.c||0;
+ var us=[[]];for(var c=0;c<C;c++){var nu=[];us.forEach(function(u){for(var i=0;i<S;i++)if(u.indexOf(i)<0&&(u.length===0||i>u[u.length-1]))nu.push(u.concat(i))});us=us.concat(nu)}
+ var best=0,bm=1e9,base=lv.p.concat();var ds=comps(N,S);
+ us.forEach(function(u){var ua=[];for(var i=0;i<S;i++)ua[i]=u.indexOf(i)>=0;ds.forEach(function(d){var t=thr(d,ua,lv);var m=u.length;for(var i=0;i<S;i++)m+=Math.max(0,d[i]-base[i]);if(t>best){best=t;bm=m}else if(t===best&&m<bm)bm=m})});
+ return {goal:best,par:bm}}
+// daily
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var NAMES=['備料','切割','沖壓','焊接','烤漆','組裝','檢驗','包裝','出貨','打樣','裁切','研磨','印刷','貼標','揀貨','覆核'];
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function daily(){var ds=today(),seed=0;for(var i=0;i<ds.length;i++)seed=seed*31+ds.charCodeAt(i)|0;var R=rng(seed);
+ for(var tries=0;tries<50;tries++){var S=4+Math.floor(R()*2),names=NAMES.slice().sort(function(){return R()-.5}).slice(0,S);var s=[],hasM=false;
+  for(var i=0;i<S;i++){var w=(3+Math.floor(R()*16))*5;var m=!hasM&&R()<.3;if(m)hasM=true;s.push(m?[names[i],w,1]:[names[i],w])}
+  var p=[];for(i=0;i<S;i++)p.push(1+(R()<.45?1:0));var lv={t:'每日一題 '+ds.replace(/^\d+-/,'').replace('-','/'),s:s,p:p,c:hasM?1:(R()<.4?1:0),l:'每天找一次瓶頸，眼睛會越來越利。'};
+  var o=solve(lv);var t0=thr(p,p.map(function(){return false}),lv);if(o.par>=2&&o.goal>t0)return lv}
+ return LV[3]}
+var ICON='<svg viewBox="0 0 4 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#2B3A55"/><rect x="1" y="1" width="2" height="1" fill="#e8cfb4"/><rect x="0" y="2" width="4" height="2" fill="#6B7C69"/><rect x="1" y="4" width="1" height="2" fill="#2B3A55"/><rect x="2" y="4" width="1" height="2" fill="#2B3A55"/></svg>';
+function load(lv,idx){L=lv;cur=idx;P=lv.p.concat();pool=lv.pool||0;cards=lv.c||0;used=lv.s.map(function(){return false});mv=0;hist=[];done=false;cardMode=false;opt=solve(lv);
+ $('lvT').firstChild.nodeValue=mode==='lv'?'第 '+(idx+1)+' 關 ':'';$('lvS').textContent=lv.t;$('goal').textContent=opt.goal;$('par').textContent='三星：'+opt.par+' 步內';
+ $('card').style.display=lv.c?'':'none';render();hint();renderLv()}
+function bnIdx(){var m=-1,mi=[];for(var i=0;i<P.length;i++){var t=tm(i,P,used);if(t>m+1e-9){m=t;mi=[i]}else if(Math.abs(t-m)<1e-9)mi.push(i)}return mi}
+function fmt(x){return (Math.round(x*10)/10).toString()}
+function render(){var b=bnIdx(),h='';var maxT=0;for(var i=0;i<P.length;i++)maxT=Math.max(maxT,tm(i,P,used));
+ L.s.forEach(function(s,i){var t=tm(i,P,used),isB=b.indexOf(i)>=0;var pile='';if(isB&&i>0){var n=Math.min(4,Math.round(t/Math.max(1,tm(i-1,P,used))));for(var k=0;k<n;k++)pile+='<i style="animation-delay:'+k*.15+'s"></i>'}
+  h+='<div class="st'+(isB?' bn':'')+(cardMode&&!used[i]?' pick':'')+'" data-i="'+i+'"><span class="tag">瓶頸</span><h3>'+(i+1)+'. '+s[0]+'</h3><div class="sec">'+fmt(t)+'<small>秒／個</small></div>'+(s[2]?'<span class="mach">機器站</span>':'')+(used[i]?'<span class="imp">已改善</span>':'')+'<div class="pile">'+pile+'</div><div class="ppl">'+Array(P[i]+1).join(ICON)+'</div><div class="ctl"><button data-a="-" '+(P[i]<=1||done?'disabled':'')+'>−</button><button data-a="+" '+(pool<1||done?'disabled':'')+'>+</button></div></div>'});
+ $('line').innerHTML=h;$('line').style.setProperty('--n',P.length);var n=thr(P,used);$('now').textContent=n;$('mvN').textContent=mv;$('pool').textContent=pool;$('cn').textContent=cards-used.filter(Boolean).length;
+ $('card').disabled=done||cards-used.filter(Boolean).length<1;$('card').classList.toggle('on',cardMode);
+ var mx=opt.goal*1.15;$('barI').style.width=Math.min(100,n/mx*100)+'%';$('barU').style.left=(opt.goal/mx*100)+'%';$('bar').classList.toggle('ok',n>=opt.goal);$('undo').disabled=!hist.length||done}
+function hint(msg){var b=bnIdx();$('hint').textContent=msg||('現在的瓶頸：'+b.map(function(i){return L.s[i][0]}).join('、')+(L.s[b[0]][2]&&!used[b[0]]?'（機器站，加人沒用）':''))}
+function snap(){hist.push([P.concat(),pool,used.concat(),mv])}
+$('line').addEventListener('click',function(e){var st=e.target.closest('.st');if(!st||done)return;var i=+st.dataset.i;var a=e.target.dataset&&e.target.dataset.a;
+ if(cardMode){if(used[i])return;snap();used[i]=true;mv++;cardMode=false;render();hint('「'+L.s[i][0]+'」改善了，時間砍半！');check();return}
+ if(a==='-'&&P[i]>1){snap();P[i]--;pool++;render();hint('有人待命中，按別站的 + 把他派過去。')}
+ else if(a==='+'&&pool>0){snap();P[i]++;pool--;mv++;var t=thr(P,used);render();hint();check()}});
+$('card').addEventListener('click',function(){if(done)return;cardMode=!cardMode;render();hint(cardMode?'選一站使用改善卡（機器站最有感）':undefined)});
+$('undo').addEventListener('click',function(){var h=hist.pop();if(!h)return;P=h[0];pool=h[1];used=h[2];mv=h[3];cardMode=false;render();hint()});
+$('reset').addEventListener('click',function(){load(L,cur)});
+function stars(){return mv<=opt.par?3:mv<=opt.par+2?2:1}
+function check(){if(thr(P,used)<opt.goal||pool>0&&false)return;done=true;render();var s=stars();
+ if(mode==='lv'){SV.st[cur]=Math.max(SV.st[cur]||0,s)}else{SV.day=SV.day||{};SV.day[today()]=Math.max(SV.day[today()]||0,s)}save();
+ setTimeout(function(){$('wS').innerHTML='★★★'.slice(0,s)+'<s>'+'★★★'.slice(0,3-s)+'</s>';$('wT').textContent=s===3?'完美！':'過關！';
+ $('wM').textContent='用了 '+mv+' 步'+(s<3?'，三星要 '+opt.par+' 步內':'，跟標準答案一樣少');$('wL').textContent=L.l;
+ $('wN').style.display=mode==='lv'&&cur<LV.length-1?'':'none';$('win').classList.add('on')},500);
+ g('level_clear',{mode:mode,level:mode==='lv'?cur+1:today(),moves:mv,stars:s})}
+$('wR').addEventListener('click',function(){$('win').classList.remove('on');load(L,cur)});
+$('wN').addEventListener('click',function(){$('win').classList.remove('on');load(LV[cur+1],cur+1)});
+$('wShare').addEventListener('click',function(){var s=stars();var txt='瓶頸大師｜'+(mode==='lv'?'第 '+(cur+1)+' 關':L.t)+' '+'⭐'.repeat(s)+' '+mv+' 步\n你能更少步嗎？ https://shuozhong.github.io/games/bottleneck.html';
+ if(navigator.share){navigator.share({text:txt}).catch(function(){})}else{navigator.clipboard&&navigator.clipboard.writeText(txt);$('wShare').textContent='已複製！'}g('game_share',{game:'bottleneck'})});
+function renderLv(){if(mode!=='lv'){$('lvls').innerHTML='';return}var h='';LV.forEach(function(l,i){var s=SV.st[i]||0,open=i===0||SV.st[i-1];h+='<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'" '+(open?'':'disabled')+'>'+(i+1)+'<small>'+(s?'★'.repeat(s):open?'':'🔒')+'</small></button>'});$('lvls').innerHTML=h}
+$('lvls').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;load(LV[+b.dataset.i],+b.dataset.i)});
+$('mLv').addEventListener('click',function(){mode='lv';$('mLv').classList.add('on');$('mDay').classList.remove('on');var n=0;while(SV.st[n]&&n<LV.length-1)n++;load(LV[n],n)});
+$('mDay').addEventListener('click',function(){mode='day';$('mDay').classList.add('on');$('mLv').classList.remove('on');load(daily(),0);g('daily_open')});
+window.__solve=solve;window.__LV=LV;window.__daily=daily;
+var n=0;while(SV.st[n]&&n<LV.length-1)n++;load(LV[n],n);
+})();
+</script>
+</body></html>
