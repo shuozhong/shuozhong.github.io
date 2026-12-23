@@ -19,6 +19,7 @@
 - [社畜工具箱](https://shuozhong.github.io/t/): 上班族免費小工具
 - [尾牙抽獎機](https://shuozhong.github.io/t/weiya-draw.html): 免費線上抽獎，名單貼上就能抽，資料不上傳
 - [2027 行事曆](https://shuozhong.github.io/t/2027-holidays.html): 民國 116 年全年月曆，121 天假、9 個連假、0 天補班與請假 CP 值排行
+- [哪裡卡住了？](https://shuozhong.github.io/games/stuck.html): 30 秒反應小遊戲，看東西堆在哪一站就點哪，學會辨認瓶頸
 - [瓶頸大師](https://shuozhong.github.io/games/bottleneck.html): 益智遊戲，調動產線人力找出瓶頸，讓產量達標（12 關＋每日一題）
 - [早餐店插單小遊戲](https://shuozhong.github.io/games/breakfast.html): 1 分鐘體驗插單的代價
 - [關於我們](https://shuozhong.github.io/about.html)
