@@ -26,6 +26,8 @@ h1{font-size:clamp(24px,6.5vw,34px);font-weight:900;margin:0;line-height:1.2}
 .slot{height:40px}
 .it{height:40px;border:2px solid var(--ink);display:grid;place-items:center}
 .it svg{width:24px;height:24px}
+.it.hid{background:#c9c1b1;color:var(--ink);font-weight:900;font-size:18px}
+.board.tall .it,.board.tall .slot{height:34px}
 .bin.sel .it.top{outline:3px solid var(--or);outline-offset:-1px}
 .bar{display:flex;gap:8px;justify-content:center;margin:12px 0 0;flex-wrap:wrap}
 .bar button{font:inherit;font-weight:900;font-size:14px;padding:6px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}.bar button:disabled{opacity:.35}
@@ -61,6 +63,8 @@ details{border-bottom:2px dashed var(--floor);padding:10px 0}summary{font-weight
 (function(){
 var $=function(i){return document.getElementById(i)};var g=function(n,p){try{gtag('event',n,p)}catch(e){}};
 var CAP=4;
+function params(L){return {k:Math.min(8,3+Math.floor((L-1)/2)),empty:L>=15?1:2,hidden:L>=8,cap:L>=22?5:4,pick:L>=5?Math.min(10,2+Math.floor(L/3)):1}}
+var NEWS={8:'新規則：被蓋住的零件看不到，搬開才知道是什麼。',15:'新規則：空料架只剩 1 個，要先想好再搬。',22:'新規則：料架變高了，一格能放 5 個。'};
 // 零件：顏色＋圖形（色弱也分得出）
 var C=['#C95E26','#6B7C69','#2B3A55','#E9B949','#9aa7bd','#b5714a','#d99a9a','#7fa7a0'];
 var SH=['<circle cx="12" cy="12" r="6" fill="#fff"/>','<rect x="7" y="7" width="10" height="10" fill="#fff"/>','<path d="M12 5l7 13H5z" fill="#fff"/>','<path d="M5 12h14M12 5v14" stroke="#2B3A55" stroke-width="4"/>','<path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="4"/>','<rect x="5" y="9" width="14" height="6" fill="#fff"/>','<path d="M12 4l8 8-8 8-8-8z" fill="#fff"/>','<circle cx="12" cy="12" r="6" fill="none" stroke="#fff" stroke-width="3"/>'];
@@ -77,30 +81,31 @@ function canMove(B,a,c){if(a===c||!B[a].length||B[c].length>=CAP)return false;va
 function doMove(B,a,c){var t=B[a][B[a].length-1],n=0;while(B[a].length&&B[a][B[a].length-1]===t&&B[c].length<CAP){B[c].push(B[a].pop());n++}return n}
 function key(B){return B.map(function(b){return b.join('')}).sort().join('|')}
 function solvable(B0){var seen={},n=0,stack=[B0.map(function(b){return b.slice()})];
- while(stack.length){var B=stack.pop();if(solved(B))return true;if(++n>40000)return false;var k=key(B);if(seen[k])continue;seen[k]=1;
+ while(stack.length){var B=stack.pop();if(solved(B))return n||1;if(++n>60000)return 0;var k=key(B);if(seen[k])continue;seen[k]=1;
   for(var a=0;a<B.length;a++)for(var c=0;c<B.length;c++)if(canMove(B,a,c)){var nb=B.map(function(b){return b.slice()});doMove(nb,a,c);if(!seen[key(nb)])stack.push(nb)}}
- return false}
-function gen(level,R){var k=Math.min(8,3+Math.floor((level-1)/3)),empty=level>=20?1:2;if(level>=20&&k<8)empty=2;
- for(var tr=0;tr<60;tr++){var items=[];for(var i=0;i<k;i++)for(var j=0;j<CAP;j++)items.push(i);
+ return 0}
+function gen(level,R){var P=params(level);CAP=P.cap;var k=P.k,empty=P.empty,best=null,bn=-1,got=0;
+ for(var tr=0;tr<80&&got<P.pick;tr++){if(tr===50&&!best)empty=2;var items=[];for(var i=0;i<k;i++)for(var j=0;j<CAP;j++)items.push(i);
   for(i=items.length-1;i>0;i--){var r=Math.floor(R()*(i+1));var t=items[i];items[i]=items[r];items[r]=t}
   var B=[];for(i=0;i<k;i++)B.push(items.slice(i*CAP,i*CAP+CAP));for(i=0;i<empty;i++)B.push([]);
   if(B.some(function(b){return b.length===CAP&&b.every(function(x){return x===b[0]})}))continue;
-  if(solvable(B))return B}
- return B}
-var mode='lv',B,B0,sel=-1,mv,undoLeft,hist,level;
-function it(x,top){return '<div class="it'+(top?' top':'')+'" style="background:'+C[x]+'" title="'+NAME[x]+'"><svg viewBox="0 0 24 24">'+SH[x]+'</svg></div>'}
+  var n=solvable(B);if(n){got++;if(n>bn){bn=n;best=B}}}
+ return best||B}
+var mode='lv',B,B0,sel=-1,mv,undoLeft,hist,level,H,H0,HID=false;
+function revealTops(){B.forEach(function(b,i){if(b.length)H[i][b.length-1]=true})}
+function it(x,top,hid){if(hid)return '<div class="it hid"><b>?</b></div>';return '<div class="it'+(top?' top':'')+'" style="background:'+C[x]+'" title="'+NAME[x]+'"><svg viewBox="0 0 24 24">'+SH[x]+'</svg></div>'}
 function render(){var h='';B.forEach(function(b,i){var full=b.length===CAP&&b.every(function(x){return x===b[0]});h+='<div class="bin'+(i===sel?' sel':'')+(full?' done':'')+'" data-i="'+i+'">';
- for(var j=0;j<CAP;j++)h+=j<b.length?it(b[j],j===b.length-1):'<div class="slot"></div>';h+='</div>'});$('board').innerHTML=h;
+ for(var j=0;j<CAP;j++)h+=j<b.length?it(b[j],j===b.length-1,HID&&!H[i][j]):'<div class="slot"></div>';h+='</div>'});$('board').innerHTML=h;$('board').classList.toggle('tall',CAP===5);
  $('mv').textContent=mv;$('un').textContent=undoLeft;$('undo').disabled=!hist.length||undoLeft<1}
-function load(L,R){level=L;B=gen(L,R);B0=B.map(function(b){return b.slice()});sel=-1;mv=0;undoLeft=3;hist=[];
- $('lvw').innerHTML=(mode==='lv'?'第 <b>'+L+'</b> 關':'<b>今日一題</b>')+'<small>點一個料架，再點要放的地方</small>';render();$('hint').textContent=mode==='lv'&&L===1?'同一種零件放同一格。只能疊在一樣的上面，或放空格。':' '}
+function load(L,R){level=L;B=gen(L,R);HID=params(L).hidden;B0=B.map(function(b){return b.slice()});var dep=L<12?1:L<18?2:CAP-1;H=B.map(function(b){return b.map(function(x,j){return !(HID&&j<dep)})});revealTops();H0=H.map(function(h){return h.slice()});sel=-1;mv=0;undoLeft=3;hist=[];
+ $('lvw').innerHTML=(mode==='lv'?'第 <b>'+L+'</b> 關':'<b>今日一題</b>')+'<small>點一個料架，再點要放的地方</small>';render();var P=params(L);$('hint').textContent=mode==='lv'&&NEWS[L]?NEWS[L]:mode==='lv'&&L===1?'同一種零件放同一格。只能疊在一樣的上面，或放空格。':'零件 '+P.k+' 種・空料架 '+P.empty+' 個'+(P.hidden?'・有蓋住的':'')}
 $('board').addEventListener('click',function(e){var el=e.target.closest('.bin');if(!el)return;var i=+el.dataset.i;
  if(sel<0){if(B[i].length){sel=i;render()}return}
  if(i===sel){sel=-1;render();return}
- if(canMove(B,sel,i)){hist.push(B.map(function(b){return b.slice()}));doMove(B,sel,i);mv++;sel=-1;render();if(solved(B))win()}
+ if(canMove(B,sel,i)){hist.push([B.map(function(b){return b.slice()}),H.map(function(h){return h.slice()})]);var n=doMove(B,sel,i);for(var q=0;q<n;q++){H[sel].pop();H[i].push(true)}revealTops();mv++;sel=-1;render();if(solved(B))win()}
  else{if(B[i].length){sel=i}else sel=-1;render()}});
-$('undo').addEventListener('click',function(){if(!hist.length||undoLeft<1)return;B=hist.pop();undoLeft--;sel=-1;render()});
-$('restart').addEventListener('click',function(){B=B0.map(function(b){return b.slice()});sel=-1;mv=0;hist=[];undoLeft=3;render()});
+$('undo').addEventListener('click',function(){if(!hist.length||undoLeft<1)return;var hh=hist.pop();B=hh[0];H=hh[1];undoLeft--;sel=-1;render()});
+$('restart').addEventListener('click',function(){B=B0.map(function(b){return b.slice()});H=H0.map(function(h){return h.slice()});CAP=params(level).cap;sel=-1;mv=0;hist=[];undoLeft=3;render()});
 function win(){var s=SAY[(level-1)%SAY.length];
  if(mode==='lv'){SV.lv=level+1;save();$('wT').textContent='全部歸位！';$('wM').textContent='第 '+level+' 關，'+mv+' 步';$('wN').textContent='下一關 →'}
  else{SV.d=SV.d||{};var prev=SV.d[today()];SV.d[today()]=prev?Math.min(prev,mv):mv;save();$('wT').textContent='今日料架完成！';$('wM').textContent=mv+' 步'+(prev?'（最佳 '+SV.d[today()]+' 步）':'');$('wN').textContent='回去闖關 →'}
@@ -110,7 +115,7 @@ $('wShare').addEventListener('click',function(){var txt=(mode==='lv'?'料架整�
  if(navigator.share)navigator.share({text:txt}).catch(function(){});else{navigator.clipboard&&navigator.clipboard.writeText(txt);$('wShare').textContent='已複製！'}g('game_share',{game:'sort'})});
 function tab(){$('mLv').classList.toggle('on',mode==='lv');$('mDay').classList.toggle('on',mode==='day')}
 $('mLv').addEventListener('click',function(){mode='lv';tab();load(SV.lv,Math.random)});
-$('mDay').addEventListener('click',function(){mode='day';tab();load(13,rngF(seedOf('sort'+today())));g('daily_open',{game:'sort'})});
+$('mDay').addEventListener('click',function(){mode='day';tab();load(16,rngF(seedOf('sort'+today())));g('daily_open',{game:'sort'})});
 window.__gen=gen;window.__solvable=solvable;window.__rng=rngF;
 load(SV.lv,Math.random);
 })();
