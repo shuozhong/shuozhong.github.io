@@ -46,7 +46,7 @@ SID={'看懂人':'people','看懂流程':'flow','用好 AI':'ai'}
 OLD={'腦袋小劇場':'看懂人','卡住的地方':'看懂流程','AI 跟我一起':'用好 AI'}
 for _p in P: _p['series']=OLD.get(_p['series'],_p['series'])
 (OUT/'k').mkdir(parents=True,exist_ok=True);(OUT/'games').mkdir(exist_ok=True)
-cards=[];urls=[BASE,BASE+'about.html',BASE+'games/breakfast.html',BASE+'games/bottleneck.html',BASE+'games/stuck.html',BASE+'games/sort.html',BASE+'t/',BASE+'t/weiya-draw.html',BASE+'t/2027-holidays.html']
+cards=[];urls=[BASE,BASE+'about.html',BASE+'games/breakfast.html',BASE+'games/bottleneck.html',BASE+'games/stuck.html',BASE+'games/sort.html',BASE+'links/',BASE+'t/',BASE+'t/weiya-draw.html',BASE+'t/2027-holidays.html']
 for p in P:
     if p.get('ep'):
         f=glob.glob(f"{SRC}/{p['ep']}_*_文案.md")[0];t=open(f,encoding='utf-8').read()
